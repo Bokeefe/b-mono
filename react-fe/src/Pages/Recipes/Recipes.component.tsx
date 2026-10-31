@@ -48,14 +48,18 @@ const saveSelection = (ids: string[]): void => {
 const RecipeCard = ({
   match,
   ingredients,
+  browse = false,
 }: {
   match: RecipeMatch;
   ingredients: Ingredient[];
+  /** This card arrived on the browse list, not the promise list. */
+  browse?: boolean;
 }) => {
   const { recipe } = match;
   const missing = missingNote(match, ingredients);
-  // Two or more short: this card is on the browse list, not the promise list.
-  const far = match.missing.length > 1;
+  // The page never re-decides who is "one away": the list a card arrives in is
+  // the backend's verdict, so the browse list is what gets muted.
+  const far = browse;
 
   return (
     <li
@@ -355,7 +359,7 @@ const Recipes = () => {
           {payload && have.length > 0 && payload.matches.length === 0 && (
             <p className="rc-note">
               {payload.featured.length > 0
-                ? "Nothing in the catalogue is within one ingredient of that yet. Below are the recipes that use what you ticked — tick their missing bits to close the gap."
+                ? "Nothing in the catalogue is within one ingredient of that — a dish that would need a stand-in as well as a shop does not count. Below are the recipes that use what you ticked; tick their missing bits to close the gap."
                 : "Nothing in the catalogue is within one ingredient of that selection. Try something from the fridge or cupboard list — bread, eggs and cheese go a long way."}
             </p>
           )}
@@ -379,9 +383,10 @@ const Recipes = () => {
                 <p className="rc-count">{featuredLine(payload.counts)}</p>
               </div>
               <p className="rc-more-blurb">
-                Not dinner tonight — but each of these uses something you have,
-                and the ones that eat what you picked in the garden come first,
-                then the closest. Tick a missing ingredient to pull it up.
+                Not dinner tonight — but each of these uses something you have.
+                The ones that eat what you picked in the garden come first, as
+                themselves before as a stand-in, then the closest. Tick a
+                missing ingredient to pull it up.
               </p>
               <ol className="rc-cards">
                 {payload.featured.map((match) => (
@@ -389,6 +394,7 @@ const Recipes = () => {
                     key={match.recipe.id}
                     match={match}
                     ingredients={ingredients}
+                    browse
                   />
                 ))}
               </ol>
@@ -403,7 +409,8 @@ const Recipes = () => {
             ? `${payload.counts.catalog} recipes, matched against ${payload.ingredients.length} ingredients.`
             : "Loading the catalogue…"}{" "}
           Recipes are only promised when they need nothing at all, or exactly
-          one more thing; the second list is a browse that uses what you ticked.
+          one more thing — and never on the strength of stand-ins alone. The
+          second list is a browse that uses what you ticked.
         </p>
       </footer>
     </div>

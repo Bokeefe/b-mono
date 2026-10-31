@@ -2562,6 +2562,11 @@ export const RECIPES: Recipe[] = [
   // written here as adaptations in our own words under the magazine's name for
   // the dish. The source page sits in the comment above each entry.
   //
+  // The list page linked 119 recipe pages. Every one was fetched; 28 are here
+  // (twenty in the main block, eight in the second pass at the end). The rest
+  // mostly name something the pantry deliberately cannot say (anchovy, pancetta,
+  // yeast, chocolate, shellfish, lamb, sausage) or are pure bread and dessert.
+  //
   // Same admission rule as the Blue Zones and Moosewood imports above: the
   // **main** ingredient has to be one the pantry can already say, and the whole
   // dish has to be cookable with what we stock — no new pantry ids were added
@@ -2573,6 +2578,7 @@ export const RECIPES: Recipe[] = [
   // already have. The anchovy, pancetta, olive, mussel, salmon, yeast and
   // chocolate pages were left alone — we cannot cook them and should not
   // pretend to.
+  // bonappetit.com/recipe/pasta-primavera
   {
     id: 'pasta-primavera',
     title: 'Perfect pasta primavera',
@@ -2601,6 +2607,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
 
+  // bonappetit.com/recipe/creamy-pumpkin-pasta
   // bon appétit — heavy cream becomes milk
   {
     id: 'creamy-pumpkin-pasta',
@@ -2621,6 +2628,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
 
+  // bonappetit.com/recipe/pasta-with-creamy-no-cook-corn-sauce
   // bon appétit — orecchiette with fresh corn alfredo
   {
     id: 'orecchiette-corn-alfredo',
@@ -2641,6 +2649,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
 
+  // bonappetit.com/recipe/pasta-with-no-cook-fresh-tomato-sauce
   // bon appétit — pasta with fresh tomato sauce, no-cook
   {
     id: 'no-cook-tomato-pasta',
@@ -2661,6 +2670,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
 
+  // bonappetit.com/recipe/classic-pasta-alla-norma
   // bon appétit — pasta alla norma
   {
     id: 'pasta-alla-norma',
@@ -2681,6 +2691,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
 
+  // bonappetit.com/recipe/best-mashed-potatoes
   // bon appétit — BA's best mashed potatoes
   {
     id: 'bas-best-mashed-potatoes',
@@ -2701,6 +2712,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
 
+  // bonappetit.com/recipe/spiced-brown-butter-tomatoes
   // bon appétit — spiced brown butter tomatoes
   {
     id: 'spiced-brown-butter-tomatoes',
@@ -2729,6 +2741,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
 
+  // bonappetit.com/recipe/quick-pickled-onions
   // bon appétit — quick-pickled red onions
   {
     id: 'quick-pickled-red-onions',
@@ -2749,6 +2762,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
 
+  // bonappetit.com/recipe/fricoed-brussels-sprouts
   // bon appétit — frico'ed brussels sprouts
   {
     id: 'fricoed-brussels-sprouts',
@@ -2769,6 +2783,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
 
+  // bonappetit.com/recipe/tiny-tomato-galettes
   // bon appétit — tiny tomato galettes; the mayonnaise base is theirs, not ours
   {
     id: 'tiny-tomato-galettes',
@@ -2797,6 +2812,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
 
+  // bonappetit.com/recipe/cheddar-biscuits-with-old-bay
   // bon appétit — cheddar biscuits with Old Bay; the Old Bay is our own spices
   {
     id: 'cheddar-biscuits',
@@ -2825,6 +2841,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
 
+  // bonappetit.com/recipe/pumpkin-enchiladas
   // bon appétit — pumpkin enchiladas with black beans
   {
     id: 'pumpkin-enchiladas',
@@ -2867,6 +2884,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
 
+  // bonappetit.com/recipe/toasted-orzo-chicken-soup
   // bon appétit — toasted orzo chicken soup
   {
     id: 'toasted-orzo-chicken-soup',
@@ -2894,6 +2912,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
 
+  // bonappetit.com/recipe/posole-verde-with-chicken
   // bon appétit — chicken pozole verde; hominy becomes corn
   {
     id: 'chicken-pozole-verde',
@@ -2939,6 +2958,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
 
+  // bonappetit.com/recipe/watermelon-som-tam
   // bon appétit — watermelon som tam; fish sauce becomes soy
   {
     id: 'watermelon-som-tam',
@@ -2968,6 +2988,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
 
+  // bonappetit.com/recipe/chili-crisp-yogurt-chicken
   // bon appétit — chili crisp yogurt chicken; yogurt becomes mayonnaise
   {
     id: 'chili-crisp-chicken',
@@ -3003,6 +3024,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
 
+  // bonappetit.com/recipe/spicy-chicken-lettuce-wraps
   // bon appétit — spicy chicken lettuce wraps
   {
     id: 'spicy-chicken-lettuce-wraps',
@@ -3038,6 +3060,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
 
+  // bonappetit.com/recipe/green-goddess-harvest-salad
   // bon appétit — green goddess harvest salad
   {
     id: 'green-goddess-harvest-salad',
@@ -3073,6 +3096,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
 
+  // bonappetit.com/recipe/sheet-pan-chicken-souvlaki
   // bon appétit — sheet-pan chicken souvlaki; olives dropped
   {
     id: 'sheet-pan-chicken-souvlaki',
@@ -3110,6 +3134,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
 
+  // bonappetit.com/recipe/weeknight-pumpkin-chili
   // bon appétit — pumpkin chili; ground beef becomes turkey
   {
     id: 'pumpkin-chili',
@@ -3152,6 +3177,884 @@ export const RECIPES: Recipe[] = [
       'Cook onion, chile and garlic in the fat, add smoked paprika and cumin, then the pumpkin purée, and let it fry until it smells toasted rather than raw.',
       'Put the meat back with two tins of beans and enough broth to loosen, and simmer twenty minutes. Pumpkin thickens fast; add broth if it stands up in the spoon.',
       'Taste for salt and heat, and serve with cheddar, more chile, and something cold if you have it.',
+    ],
+  },
+
+  // --------------------------------------------------- bon appétit, second pass
+  // The same 119-page read, held back the first time: eight dishes that needed
+  // only a swap this section already makes (cream or sour cream becomes milk,
+  // yogurt becomes mayonnaise, condensed milk becomes milk and sugar) or none at
+  // all. Kept as a second block rather than sorted into the first so it stays
+  // obvious which dishes were picked on the second look.
+  // bonappetit.com/recipe/basically-spaghetti-pomodoro
+  // bon appétit — spaghetti with pomodoro sauce
+  {
+    id: 'spaghetti-pomodoro',
+    title: 'Spaghetti with pomodoro sauce',
+    blurb:
+      'Four unpeeled garlic cloves and a tin of tomatoes: the sauce that takes exactly as long as the pasta does.',
+    tags: ['dinner'],
+    minutes: 25,
+    servings: '4 people',
+    uses: ['pasta', 'tomatoes', 'garlic', 'parmesan'],
+    optional: ['tomato-sauce', 'butter', 'basil', 'vinegar'],
+    seasonings: ['olive oil', 'red pepper flakes', 'salt', 'black pepper'],
+    steps: [
+      'Put a tin of whole tomatoes in a wide pan with four unpeeled garlic cloves, a good glug of oil and a pinch of chile, and set it over a lively heat.',
+      'Cook the spaghetti in hard-salted water while the sauce reduces, then lift the pasta straight into the pan with a mugful of its water.',
+      'Crush the tomatoes with a spoon and the garlic with the back of it — whole tomatoes and whole cloves are what keep it from tasting stewed.',
+      'Take the pan off the heat before the parmesan and a knob of butter go in, and finish with torn basil. Nothing else belongs in it.',
+    ],
+  },
+
+  // bonappetit.com/recipe/spaghetti-with-kale
+  {
+    id: 'spaghetti-with-kale',
+    title: 'Spaghetti with kale and garlic',
+    blurb:
+      'A whole bunch of kale cooked until it is sweet and slippery, with five cloves of garlic and too much black pepper.',
+    tags: ['dinner', 'lunch'],
+    minutes: 25,
+    servings: '4 people',
+    uses: ['pasta', 'kale', 'garlic', 'parmesan'],
+    optional: ['lemon', 'butter', 'bread', 'chives'],
+    seasonings: ['olive oil', 'red pepper flakes', 'salt', 'black pepper'],
+    steps: [
+      'Strip the kale off its ribs, tear it into palm-sized pieces, and blanch it in the pasta water for four minutes before the spaghetti goes in.',
+      'Squeeze it roughly dry and fry it in plenty of oil with five smashed cloves of garlic, letting the edges crisp and the garlic go gold but not brown.',
+      'Cook the spaghetti, then toss it in the kale pan with pasta water until the oil and water come together into something that coats.',
+      'Off the heat, add parmesan and a squeeze of lemon, and more black pepper than you would think.',
+    ],
+  },
+
+  // bonappetit.com/recipe/creamy-lemon-zucchini-pasta
+  // bon appétit — heavy cream becomes milk
+  {
+    id: 'creamy-lemon-zucchini-pasta',
+    title: 'Creamy lemon zucchini pasta',
+    blurb:
+      'Four grated zucchini melt down into their own sauce; milk and lemon turn them into something that does not taste of courgette at all.',
+    tags: ['dinner'],
+    minutes: 30,
+    servings: '4 people',
+    uses: ['pasta', 'zucchini', 'garlic', 'milk', 'parmesan', 'lemon'],
+    optional: ['shallots', 'basil', 'mint', 'butter'],
+    seasonings: ['olive oil', 'red pepper flakes', 'salt', 'black pepper'],
+    steps: [
+      'Grate the zucchini coarsely, salt it in a colander for ten minutes, then squeeze it hard in a clean cloth — the water it gives up is what would thin the sauce.',
+      'Soften a shallot and four sliced cloves of garlic in oil, add the zucchini and cook it over a high heat until it collapses and starts to catch.',
+      'Add the milk and let it bubble down, then melt in the parmesan with a lot of lemon zest and juice, loosening with pasta water.',
+      'Toss with long pasta and torn basil or mint. It should be sharper than seems sensible.',
+    ],
+  },
+
+  // bonappetit.com/recipe/spicy-ranch-chicken
+  // bon appétit — yogurt becomes mayonnaise
+  {
+    id: 'spicy-ranch-chicken',
+    title: 'Spicy ranch chicken',
+    blurb:
+      'Ranch dressing used as a marinade — mayonnaise, lemon, dill and hot sauce — then grilled until the coating blisters.',
+    tags: ['dinner'],
+    minutes: 35,
+    servings: '4 people',
+    uses: ['chicken', 'mayonnaise', 'lemon', 'dill'],
+    optional: ['chives', 'garlic', 'mustard'],
+    seasonings: [
+      'hot sauce',
+      'garlic powder',
+      'onion powder',
+      'sugar',
+      'black pepper',
+      'salt',
+      'vegetable oil',
+    ],
+    steps: [
+      'Stir mayonnaise with the zest and juice of a lemon, a lot of dried dill, garlic and onion powder, hot sauce, a pinch of sugar and plenty of pepper.',
+      'Coat thin-sliced breasts and leave them half an hour — long enough for the salt and acid to do something, short enough for a weeknight.',
+      'Grill or griddle them hard on both sides until the edges blacken in places and the coating has set; a thin breast takes four or five minutes a side.',
+      'Rest them a moment, then scatter chives and more dill over and eat with whatever is in the fridge.',
+    ],
+  },
+
+  // bonappetit.com/recipe/easy-to-love-chicken-thighs-and-couscous
+  {
+    id: 'chicken-thighs-pearl-couscous',
+    title: 'Grilled chicken thighs with pearl couscous',
+    blurb:
+      'Sweet-sour grilled thighs on pearl couscous with raw corn and halved cherry tomatoes — the marinade works while the grill heats.',
+    tags: ['dinner'],
+    minutes: 40,
+    servings: '4 people',
+    uses: ['chicken', 'couscous', 'corn', 'tomatoes', 'vinegar', 'lemon'],
+    optional: ['basil', 'feta', 'onions', 'sugar'],
+    seasonings: [
+      'paprika',
+      'garlic powder',
+      'onion powder',
+      'olive oil',
+      'salt',
+      'black pepper',
+    ],
+    steps: [
+      'Whisk vinegar with a spoon of sugar, salt, onion and garlic powder and paprika, loosen it with oil, and pour it over the thighs for twenty minutes.',
+      'Cook the pearl couscous like pasta in salted water, drain it, and spread it out to cool so the grains stay separate instead of clumping.',
+      'Grill the thighs over a high heat, brushing with the marinade early and then leaving them alone so the outside caramelises rather than steams.',
+      'Toss the cooled couscous with corn cut raw off the cob, halved cherry tomatoes, basil and lemon, and sit the sliced chicken on top. Feta if you have it.',
+    ],
+  },
+
+  // bonappetit.com/recipe/make-ahead-mashed-potatoes
+  // bon appétit — sour cream and cream become milk
+  {
+    id: 'make-ahead-mashed-potatoes',
+    title: 'Make-ahead mashed potatoes',
+    blurb:
+      'Mashed two hours before anyone sits down and held warm in a low oven — the potatoes that let you get on with the rest of the dinner.',
+    tags: ['side', 'dinner'],
+    minutes: 75,
+    servings: '8 people',
+    uses: ['potatoes', 'butter', 'milk'],
+    optional: ['cream-cheese', 'parmesan', 'chives', 'garlic', 'thyme'],
+    seasonings: ['salt', 'black pepper'],
+    steps: [
+      'Boil Yukon Golds whole in salted water until a knife goes in cleanly, then drain and let them steam dry for a minute — wet potatoes turn to glue.',
+      'Rice them into a warm bowl and beat in soft butter first, then hot milk a little at a time, stopping while they are still looser than you want them to end up.',
+      'Taste hard for salt, smooth the surface, and keep them covered in a low oven — 120°C — for up to two hours.',
+      'Stir before serving and loosen with more hot milk if they have tightened. Cream cheese beaten in at the start is what makes them survive the wait.',
+    ],
+  },
+
+  // bonappetit.com/recipe/whole-lemon-bars
+  // bon appétit — condensed milk becomes milk and sugar
+  {
+    id: 'whole-lemon-bars',
+    title: 'Whole lemon bars',
+    blurb:
+      'The lemon goes in whole — peel, pith and all — so the filling is properly bitter on a short, sandy crust.',
+    tags: ['snack'],
+    minutes: 60,
+    servings: '16 squares',
+    uses: ['flour', 'butter', 'eggs', 'lemon', 'sugar', 'milk'],
+    seasonings: ['vanilla', 'baking powder', 'salt'],
+    steps: [
+      'Rub cold butter into flour with sugar, a pinch of salt and baking powder until it looks like sand, press it flat into a lined tin, and bake at 180°C for twenty minutes until the edges colour.',
+      'Blitz two whole lemons — skin and all — with sugar, then beat in the yolks, milk and a spoon of flour. The pith is the point; do not trim it away.',
+      'Pour the filling onto the hot base and bake another twenty minutes, until set at the edges and still loose in the middle.',
+      'Cool it completely before cutting, and dust with sugar. Warm, it will not hold a square.',
+    ],
+  },
+
+  // bonappetit.com/recipe/pumpkin-cheesecake-muffins
+  // bon appétit — no swap; the pumpkin seeds on top are dropped
+  {
+    id: 'pumpkin-cheesecake-muffins',
+    title: 'Pumpkin cheesecake muffins',
+    blurb:
+      'A spoonful of sweetened cream cheese sinks into each pumpkin muffin and comes back out as a cheesecake core.',
+    tags: ['breakfast', 'snack'],
+    minutes: 45,
+    servings: '12 muffins',
+    uses: [
+      'flour',
+      'pumpkins',
+      'cream-cheese',
+      'eggs',
+      'butter',
+      'milk',
+      'sugar',
+    ],
+    seasonings: [
+      'cinnamon',
+      'nutmeg',
+      'ginger',
+      'cloves',
+      'baking powder',
+      'baking soda',
+      'vanilla',
+      'salt',
+      'olive oil',
+    ],
+    steps: [
+      'Beat cream cheese with a spoon of sugar, a spoon of flour and a little vanilla until it is soft enough to drop from a spoon.',
+      'Whisk the dry things — flour, baking powder and soda, salt, and a heavy hand with cinnamon, nutmeg, ginger and cloves — and separately beat the pumpkin, sugar, eggs, melted butter, oil and milk.',
+      'Fold them together until just combined, fill the cases two-thirds full, and push a spoonful of the cream cheese into the middle of each.',
+      'Bake at 180°C for twenty-five minutes, until a skewer in the cake part comes out clean. Cool in the tin five minutes or the cheese will tear.',
+    ],
+  },
+
+  // ---------------------------------------------------------- garden gluts
+  // The garden does not give you a balanced menu; it gives you four kilos of
+  // one thing and then something else. So this block came from bonappetit.com
+  // the other way round: its **search** page, one query per crop that arrives
+  // in a glut — bok choy, tomatoes, cabbage, cucumbers, green beans, spinach,
+  // zucchini, squash, radishes — because "what do I do with all this" is the
+  // question the site is actually answering, and its own relevance order is a
+  // better shortlist than anything we would invent.
+  //
+  // Nine searches, 101 recipe pages fetched and read (each one's `@type:
+  // Recipe` block, same as above), 26 written. A search page returns about a
+  // dozen recipes and most of them are a glut recipe in name only — pork, fish,
+  // pancetta, mushrooms, artichokes, or a slab of something we do not stock.
+  //
+  // Same admission rule as every section here: no new pantry ids, the crop has
+  // to be ours, and anything the pantry cannot say is either swapped out loud
+  // (ricotta → cream cheese, yogurt → mayonnaise, sour cream → milk, almond
+  // butter → peanut butter, miso and oyster sauce → soy, bacon → turkey bacon,
+  // maple → honey, lime → lemon, pita → bread) or left off the dish and said
+  // so. Two crops are shallower than the rest: cucumbers gave two worth having
+  // — the rest repeat the cucumber salads already here — and bok choy gave
+  // three, though not the three the search ranks first: its top two results are
+  // a garlic-and-ginger stir-fry we already have as `bok-choy-stir-fry`.
+
+  // bok choy — bonappetit.com/search?q=bok+choy (12 results, 3 here)
+  // bonappetit.com/recipe/epi-syn-grilled-baby-bok-choy-with-miso-butter-51227010
+  // bon appétit — miso becomes soy sauce and a pinch of sugar, so the butter is
+  // sharp rather than savoury; the lemon is what keeps it from tasting flat.
+  {
+    id: 'grilled-bok-choy-soy-butter',
+    title: 'Grilled bok choy with soy butter',
+    blurb:
+      'Charred cut-side down, then finished with butter mashed with soy and lemon.',
+    tags: ['side', 'dinner'],
+    minutes: 20,
+    servings: '4 as a side',
+    uses: ['bok-choy', 'butter', 'lemon', 'soy-sauce'],
+    optional: ['rice', 'garlic'],
+    seasonings: ['olive oil', 'sugar', 'salt', 'black pepper'],
+    steps: [
+      'Mash soft butter with soy sauce, a pinch of sugar and the lemon juice until it is a loose paste. Taste it: it should be too salty on its own.',
+      'Halve the heads lengthways through the core so they hold together, rinse the grit out from between the leaves, and dry them or they will steam instead of char.',
+      'Lay them cut-side down in a hot pan or on the grill and leave them alone for four minutes, until the face is properly dark.',
+      'Turn, add a spoonful of water and a lid for a minute to cook the stems through, then take them off the heat and melt the soy butter over them.',
+    ],
+  },
+
+  // bonappetit.com/recipe/epi-syn-baby-bok-choy-with-yam-and-ginger-379212
+  // bon appétit — the mirin is optional on the source page and stays optional;
+  // scallions are shallots and the lime is a lemon.
+  {
+    id: 'bok-choy-sweet-potato-ginger',
+    title: 'Baby bok choy with sweet potato and ginger',
+    blurb:
+      'Sweet potato fried until it caramelises, then bok choy wilted in on top.',
+    tags: ['dinner', 'side'],
+    minutes: 25,
+    servings: '4 as a side',
+    uses: ['bok-choy', 'sweet-potatoes', 'ginger', 'soy-sauce'],
+    optional: ['shallots', 'lemon', 'rice'],
+    seasonings: ['sesame oil', 'mirin', 'salt'],
+    steps: [
+      'Dice the sweet potato half an inch across so it cooks through before it burns, and fry it in a wide pan until the edges are brown and a knife goes in easily.',
+      'Push it to one side, add the ginger and the white parts of a scallion, and let them catch for thirty seconds.',
+      'Add the bok choy halved lengthways with a splash of water and a lid for two minutes, so the stems soften and the leaves only just collapse.',
+      'Season with soy and a little mirin if you have it, and finish with lemon juice off the heat.',
+    ],
+  },
+
+  // bonappetit.com/recipe/epi-syn-provencal-bok-choy-354198
+  // bon appétit — the olives are dropped (nothing in the pantry is an olive) and
+  // the orange zest becomes lemon; what is left is a tomato braise.
+  {
+    id: 'provencal-bok-choy',
+    title: 'Provençal bok choy',
+    blurb:
+      'Bok choy braised with tomatoes, garlic and thyme until the stems go sweet.',
+    tags: ['side', 'dinner'],
+    minutes: 25,
+    servings: '4',
+    uses: ['bok-choy', 'tomatoes', 'garlic', 'thyme'],
+    optional: ['parsley', 'lemon', 'bread'],
+    seasonings: ['olive oil', 'salt', 'black pepper'],
+    steps: [
+      'Quarter the heads through the core, and cut the tomatoes in halves if they are small, chunks if they are big.',
+      'Soften the garlic in a good amount of oil without letting it colour, then add the tomatoes and thyme and let them break down for ten minutes.',
+      'Add the bok choy cut-side down with a pinch of salt, cover, and braise eight minutes — tender stems, just-collapsed leaves.',
+      'Finish with lemon and a lot of parsley, and put bread on the table for the juice.',
+    ],
+  },
+
+  // tomatoes — bonappetit.com/search?q=tomatoes (11 results, 3 here)
+  // bonappetit.com/recipe/tomato-salad-with-basil-vinaigrette-recipe
+  // bon appétit — burrata becomes fresh mozzarella; rice vinegar is the vinegar.
+  {
+    id: 'tomato-salad-basil-vinaigrette',
+    title: 'Tomato salad with basil vinaigrette',
+    blurb: 'Half the basil blitzed into a green vinaigrette, half left whole.',
+    tags: ['side', 'lunch'],
+    minutes: 15,
+    servings: '4',
+    uses: ['tomatoes', 'basil', 'mozzarella', 'vinegar'],
+    optional: ['garlic', 'bread'],
+    seasonings: ['olive oil', 'salt', 'black pepper'],
+    steps: [
+      'Salt the tomato wedges in a colander for ten minutes and keep what runs off — that liquid goes in the dressing.',
+      'Blitz a packed cup of basil with oil, vinegar and a spoon of the tomato water until it pours. Do not over-blend it or it turns brown.',
+      'Spread the dressing on the plate first, then the tomatoes, then the torn mozzarella on top.',
+      'Whole basil leaves, more oil and pepper at the end. Bread underneath is not optional here.',
+    ],
+  },
+
+  // bonappetit.com/recipe/fancy-and-beautiful-tomato-salad
+  // bon appétit — pita chips become torn bread fried until it crunches.
+  {
+    id: 'fancy-tomato-salad',
+    title: 'Fancy tomato salad',
+    blurb: 'Every tomato you have, with feta, honey, za’atar and fried bread.',
+    tags: ['side', 'lunch'],
+    minutes: 25,
+    servings: '6',
+    uses: [
+      'tomatoes',
+      'lemon',
+      'garlic',
+      'feta',
+      'bread',
+      'honey',
+      'basil',
+      'mint',
+    ],
+    seasonings: ['za’atar', 'olive oil', 'salt', 'black pepper'],
+    steps: [
+      'Cut the big tomatoes in rough chunks and the cherries in half, salt them in a bowl, and leave them while you do everything else.',
+      'Rub the inside of the bowl with a cut garlic clove, then tear bread and fry it in oil until crisp and golden. That is the pita chip, and it is better.',
+      'Whisk lemon juice with honey and oil and pour it over the tomatoes with a heavy spoon of za’atar.',
+      'Fold the bread in at the last moment so it stays crunchy, crumble the feta over, and scatter basil and mint.',
+    ],
+  },
+
+  // bonappetit.com/recipe/ginger-tomato-bruschetta
+  // bon appétit — cherry tomatoes dressed with ginger and sesame instead of
+  // garlic and basil. No swap; the scallion is optional.
+  {
+    id: 'ginger-tomato-bruschetta',
+    title: 'Gingery tomato bruschetta',
+    blurb: 'Cherry tomatoes with ginger, sesame and soy on grilled bread.',
+    tags: ['lunch', 'snack'],
+    minutes: 20,
+    servings: '4',
+    uses: [
+      'tomatoes',
+      'ginger',
+      'bread',
+      'garlic',
+      'vinegar',
+      'soy-sauce',
+      'sugar',
+    ],
+    optional: ['basil', 'shallots'],
+    seasonings: ['sesame oil', 'olive oil', 'flaky salt'],
+    steps: [
+      'Quarter the cherry tomatoes over the bowl so the juice goes in, and salt them with a pinch of sugar.',
+      'Grate the ginger finely on a microplane and stir it in with vinegar, soy, a few drops of sesame oil and a spoon of olive oil.',
+      'Toast thick slices of bread hard, rub each one once with a cut garlic clove, and spoon the tomatoes on just before they go to the table.',
+      'Flaky salt on top, torn basil if there is any. The bread should still be warm enough to soften under the juice.',
+    ],
+  },
+
+  // cabbage — bonappetit.com/search?q=cabbage (11 results, 3 here)
+  // bonappetit.com/recipe/miracle-cabbage-stir-fry
+  // bon appétit — ten minutes, four ingredients. The Chinkiang vinegar is just
+  // vinegar; the dried chile is a seasoning we do not ask anyone to own.
+  {
+    id: 'miracle-cabbage-stir-fry',
+    title: 'Miracle cabbage stir-fry',
+    blurb: 'Half a cabbage, ten minutes, one pan, and vinegar at the end.',
+    tags: ['side', 'lunch', 'dinner'],
+    minutes: 10,
+    servings: '2 people',
+    uses: ['cabbage', 'sugar', 'vinegar'],
+    optional: ['rice', 'peanuts'],
+    seasonings: ['vegetable oil', 'dried chile', 'salt'],
+    steps: [
+      'Core half a cabbage and cut it into long strips an inch or two wide, separating the leaves with your hands — the pieces should be big enough to still have bite.',
+      'Get a wide pan properly hot with a couple of spoons of oil and a broken dried chile, then add the cabbage and do not stir it for a minute; you want scorch, not steam.',
+      'Salt it, add the sugar, and keep tossing for three or four minutes until the edges are translucent and browned in places.',
+      'Vinegar off the heat, straight into the pan, and serve it immediately. It goes limp if it waits.',
+    ],
+  },
+
+  // bonappetit.com/recipe/epi-syn-braised-savoy-cabbage-387200
+  // bon appétit — the white wine is a seasoning here, and water stands in for
+  // the broth when that is what is in the fridge.
+  {
+    id: 'braised-savoy-cabbage',
+    title: 'Braised savoy cabbage',
+    blurb:
+      'Cabbage braised in wine and broth over a dice of carrot, onion and celery.',
+    tags: ['side', 'dinner'],
+    minutes: 45,
+    servings: '4',
+    uses: ['cabbage', 'carrots', 'onions', 'celery', 'garlic', 'broth'],
+    optional: ['butter', 'bread'],
+    seasonings: [
+      'white wine',
+      'bay leaf',
+      'thyme',
+      'olive oil',
+      'salt',
+      'black pepper',
+    ],
+    steps: [
+      'Cut the cabbage into fat wedges and keep the core in; it holds them together in the pan.',
+      'Soften the diced carrot, onion and celery slowly in oil for ten minutes with a bay leaf and thyme, until they are sweet rather than browned.',
+      'Add the garlic, then the cabbage and the wine, and let the wine bubble away before adding the broth.',
+      'Cover and braise twenty minutes, then uncover for the last five to concentrate what is left. It should be wet, not swimming.',
+    ],
+  },
+
+  // bonappetit.com/recipe/maple-bacon-cabbage-wedges
+  // bon appétit — bacon is turkey bacon and the maple syrup is honey; the wedges
+  // themselves are exactly the source's.
+  {
+    id: 'cabbage-wedges-bacon-honey',
+    title: 'Cabbage wedges with bacon and honey',
+    blurb: 'Roasted wedges under a warm bacon, mustard and honey dressing.',
+    tags: ['side', 'dinner'],
+    minutes: 45,
+    servings: '6',
+    uses: [
+      'cabbage',
+      'turkey-bacon',
+      'shallots',
+      'butter',
+      'vinegar',
+      'mustard',
+      'honey',
+    ],
+    optional: ['bread', 'parmesan'],
+    seasonings: ['thyme', 'olive oil', 'salt', 'black pepper'],
+    steps: [
+      'Cut the cabbage into thick wedges through the core, oil and salt them, and roast at 220°C cut-side down for twenty-five minutes, until the outer leaves are charred.',
+      'Render the chopped bacon in a pan, then soften the shallot and thyme in the fat with the butter.',
+      'Add vinegar, honey and mustard and let it come together into a dressing thick enough to coat a spoon.',
+      'Spoon it over the wedges straight from the oven, so it soaks into the charred leaves instead of sitting on top.',
+    ],
+  },
+
+  // cucumbers — bonappetit.com/search?q=cucumbers (11 results, 2 here)
+  // bonappetit.com/recipe/spicy-lightly-pickled-cucumbers
+  // bon appétit — no swap. The rest of the search is cucumber salads we already
+  // have (`cucumber-dill-salad`, `smashed-cucumber-salad`, `cucumber-and-feta-salad`).
+  {
+    id: 'spicy-pickled-cucumbers',
+    title: 'Spicy lightly pickled cucumbers',
+    blurb:
+      'Salted, sugared and soured for as long as it takes to lay the table.',
+    tags: ['side', 'snack'],
+    minutes: 15,
+    servings: '8 as a side',
+    uses: ['cucumbers', 'vinegar', 'sugar', 'dill', 'lemon'],
+    optional: ['garlic', 'onions'],
+    seasonings: ['red pepper flakes', 'salt'],
+    steps: [
+      'Cut the cucumbers into long spears, toss them with the salt and sugar, and leave them in a colander for ten minutes — they give up a shocking amount of water.',
+      'Shake them dry, then dress with vinegar, lemon juice and as much crushed red pepper as you dare.',
+      'Fold through a lot of chopped dill and eat within the hour. They keep overnight, but they stop being crisp.',
+    ],
+  },
+
+  // bonappetit.com/recipe/epi-syn-cucumber-dill-salad-51238020
+  // bon appétit — whole-grain mustard and honey instead of the usual vinegar and
+  // sugar, and the cucumber peeled into ribbons rather than sliced.
+  {
+    id: 'cucumber-ribbons-mustard-dill',
+    title: 'Cucumber ribbons with mustard and dill',
+    blurb:
+      'Peeled into ribbons so the mustard and honey dressing gets everywhere.',
+    tags: ['side'],
+    minutes: 20,
+    servings: '4',
+    uses: ['cucumbers', 'onions', 'mustard', 'honey', 'vinegar', 'dill'],
+    seasonings: ['salt', 'black pepper'],
+    steps: [
+      'Run a vegetable peeler down the cucumber lengthways to make long ribbons, stopping when you reach the watery seed core.',
+      'Slice the red onion as thin as you can and rinse it under cold water, so it sharpens the salad without overwhelming it.',
+      'Whisk the mustard, honey, vinegar and a good pinch of salt into a dressing thick enough to cling, then fold in the ribbons and the dill.',
+      'Rest it ten minutes before serving — the cucumber softens and the dressing thins out enough to coat again.',
+    ],
+  },
+
+  // green beans — bonappetit.com/search?q=green+beans (11 results, 3 here)
+  // bonappetit.com/recipe/epi-syn-easy-green-beans
+  // bon appétit — no swap, four ingredients, one of them garlic.
+  {
+    id: 'garlicky-green-beans',
+    title: 'Garlicky green beans',
+    blurb:
+      'Blistered in a hot pan with a handful of garlic, and no water at all.',
+    tags: ['side'],
+    minutes: 15,
+    servings: '4',
+    uses: ['beans', 'garlic'],
+    optional: ['lemon', 'parmesan'],
+    seasonings: ['olive oil', 'salt', 'black pepper'],
+    steps: [
+      'Dry the beans properly after rinsing them. Wet beans steam, and steaming is the one thing this recipe does not want.',
+      'Get the pan hot with oil and a good pinch of salt, add the beans, and shake rather than stir for four minutes until they are blistered in patches.',
+      'Add the garlic and toss for another minute — it should go gold, not brown, or it turns bitter.',
+      'Off the heat, grind pepper over, and add lemon or parmesan only if the beans were not the point.',
+    ],
+  },
+
+  // bonappetit.com/recipe/epi-syn-dry-stir-fried-green-beans
+  // bon appétit — the Sichuan version: no sauce, no water, sugar and a bird's eye
+  // chile. MSG optional on the source page and optional here.
+  {
+    id: 'dry-stir-fried-green-beans',
+    title: 'Dry stir-fried green beans',
+    blurb:
+      'Blistered until wrinkled, then garlic, green onion and a pinch of sugar.',
+    tags: ['side', 'dinner'],
+    minutes: 15,
+    servings: '2 people',
+    uses: ['beans', 'garlic', 'onions', 'sugar'],
+    optional: ['rice', 'peanuts'],
+    seasonings: ['vegetable oil', 'chile', 'salt', 'MSG'],
+    steps: [
+      'Trim the beans and leave them whole. Pat them dry and put them in a hot pan with more oil than feels reasonable.',
+      'Toss them for five or six minutes until the skins are wrinkled and darkened, then lift them out and pour off most of the oil.',
+      'Add the garlic, green onion and chile to the pan for thirty seconds, then the beans back with salt and the sugar.',
+      'Toss once more over the heat and eat while the outsides are still crisp.',
+    ],
+  },
+
+  // bonappetit.com/recipe/green-beans-with-almond-butter-sauce
+  // bon appétit — almond butter becomes peanut butter and the sliced almonds
+  // become peanuts, which the garden already grows.
+  {
+    id: 'green-beans-peanut-sauce',
+    title: 'Green beans with peanut sauce',
+    blurb: 'Boiled beans under a peanut butter, soy and vinegar sauce.',
+    tags: ['side', 'dinner'],
+    minutes: 20,
+    servings: '4',
+    uses: [
+      'beans',
+      'garlic',
+      'soy-sauce',
+      'sugar',
+      'vinegar',
+      'peanut-butter',
+      'peanuts',
+    ],
+    optional: ['rice', 'tofu', 'jalapeno-peppers'],
+    seasonings: ['vegetable oil', 'salt'],
+    steps: [
+      'Boil the beans in well-salted water for four minutes, until just tender, and drain them without shocking — this sauce likes them warm.',
+      'Whisk the peanut butter with soy, sugar, vinegar and enough warm water to make it pourable. It seizes before it loosens; keep going.',
+      'Warm the sauce gently with the chopped garlic in a little oil, but do not let it boil or it splits.',
+      'Pour over the beans, scatter toasted peanuts on top, and eat warm.',
+    ],
+  },
+
+  // spinach — bonappetit.com/search?q=spinach (11 results, 3 here)
+  // bonappetit.com/recipe/buttered-spinach-with-vinegar
+  // bon appétit — no swap; the water left on the leaves after washing is the only
+  // liquid the dish gets.
+  {
+    id: 'buttered-spinach-vinegar',
+    title: 'Buttered spinach with vinegar',
+    blurb:
+      'Four bunches wilted in their own washing water, then butter and vinegar.',
+    tags: ['side'],
+    minutes: 10,
+    servings: '4',
+    uses: ['spinach', 'butter', 'vinegar'],
+    optional: ['garlic', 'parmesan'],
+    seasonings: ['salt', 'black pepper'],
+    steps: [
+      'Wash the spinach and leave the water clinging to it — do not dry it. That water is what cooks it.',
+      'Put it in a wide, hot pan in batches with a pinch of salt, turning with tongs until each addition has collapsed before you add the next.',
+      'Tip it into a colander and press out the bitter water, then return it to the pan with the butter.',
+      'Finish with red wine vinegar off the heat — enough that you can smell it — and a lot of black pepper.',
+    ],
+  },
+
+  // bonappetit.com/recipe/epi-syn-spinach-gnocchi-51262540
+  // bon appétit — ricotta becomes cream cheese: it has the same body and just
+  // enough tang, where milk-based cheese would slacken the dough.
+  {
+    id: 'spinach-gnocchi',
+    title: 'Spinach gnocchi',
+    blurb: 'A spinach-and-cheese dough rolled into logs and boiled.',
+    tags: ['dinner'],
+    minutes: 40,
+    servings: '40 gnocchi',
+    uses: ['spinach', 'cream-cheese', 'parmesan', 'eggs', 'flour'],
+    optional: ['butter', 'sage', 'garlic'],
+    seasonings: ['salt', 'black pepper', 'nutmeg'],
+    steps: [
+      'Cook the spinach, squeeze it out in a towel until it is as dry as you can get it, and chop it fine. Water is what makes gnocchi disintegrate.',
+      'Mash the cream cheese with the parmesan, the yolk, the spinach and a lot of pepper, then add flour a spoon at a time until the dough just stops sticking to your hands.',
+      'Roll it into ropes as thick as your finger, cut them into inch lengths, and roll each one over the back of a fork if you want the ridges.',
+      'Boil in salted water — they are done about thirty seconds after they float — and finish in butter with sage or garlic.',
+    ],
+  },
+
+  // bonappetit.com/recipe/spinach-yogurt-dip-with-sizzled-mint
+  // bon appétit — yogurt becomes mayonnaise (the house rule for dips) and the
+  // walnuts become peanuts.
+  {
+    id: 'spinach-dip-sizzled-mint',
+    title: 'Spinach dip with sizzled mint',
+    blurb: 'A green, sharp dip with dried mint poured over it hot.',
+    tags: ['snack', 'side'],
+    minutes: 20,
+    servings: '4',
+    uses: [
+      'spinach',
+      'mayonnaise',
+      'peanuts',
+      'onions',
+      'garlic',
+      'mint',
+      'lemon',
+    ],
+    optional: ['cucumbers', 'bread', 'jalapeno-peppers'],
+    seasonings: ['dried mint', 'olive oil', 'salt', 'black pepper'],
+    steps: [
+      'Wilt the spinach hard in a dry pan, then squeeze it out and chop it roughly — you want a coarse green rubble, not a purée.',
+      'Toast the peanuts in a dry pan until they smell nutty and chop them coarsely.',
+      'Stir the spinach and peanuts through the mayonnaise with lemon juice, salt and pepper. It should be looser than you think: it firms up chilled.',
+      'Sizzle sliced garlic, chopped onion and a spoon of dried mint in hot oil for thirty seconds and pour it over the top of the dip while it is still spitting.',
+    ],
+  },
+
+  // zucchini — bonappetit.com/search?q=zucchini (12 results, 3 here)
+  // bonappetit.com/recipe/zucchini-butter
+  // bon appétit — no swap. An hour on the hob turns five zucchini into a jar.
+  {
+    id: 'zucchini-butter',
+    title: 'Zucchini butter',
+    blurb:
+      'A glut cooked down with garlic and lemon into a jar that keeps a week.',
+    tags: ['sauce', 'side'],
+    minutes: 60,
+    servings: '3 cups',
+    uses: ['zucchini', 'garlic', 'lemon', 'butter'],
+    optional: ['bread', 'parmesan', 'pasta'],
+    seasonings: ['olive oil', 'salt', 'black pepper'],
+    steps: [
+      'Grate the zucchini on the big holes, salt it in a colander, and leave it twenty minutes. Squeeze handfuls out — the less water now, the faster this goes.',
+      'Cook it slowly in a wide pan with plenty of oil, stirring every few minutes, for forty minutes. It will look like far too much, then collapse.',
+      'When it is dark, soft and no longer wet, add the garlic and cook two more minutes, then the lemon juice and the butter.',
+      'Taste for salt and lemon and put it in a jar. On toast, under an egg, or stirred through pasta with parmesan.',
+    ],
+  },
+
+  // bonappetit.com/recipe/epi-syn-pasta-with-no-cook-zucchini-sauce
+  // bon appétit — no swap; the cream cheese is already in the source (it is what
+  // makes a raw sauce cling) and the butter is the finishing knob.
+  {
+    id: 'pasta-no-cook-zucchini-sauce',
+    title: 'Pasta with no-cook zucchini sauce',
+    blurb:
+      'Raw grated zucchini left with garlic and lemon until it turns into a sauce.',
+    tags: ['dinner', 'lunch'],
+    minutes: 45,
+    servings: '4 people',
+    uses: [
+      'zucchini',
+      'garlic',
+      'basil',
+      'lemon',
+      'pasta',
+      'cream-cheese',
+      'butter',
+      'parmesan',
+    ],
+    optional: ['mozzarella', 'peas'],
+    seasonings: ['olive oil', 'red pepper flakes', 'salt', 'black pepper'],
+    steps: [
+      'Grate the zucchini, salt it, and leave it half an hour in a colander. Then press it — but keep a little of the liquid, it is the body of the sauce.',
+      'Stir the grated zucchini with grated garlic, lemon zest and juice, chopped basil, a lot of oil and the pepper flakes, and leave it to sit while the water boils.',
+      'Cook the pasta and save a mug of water. Off the heat, beat the cream cheese and butter into the zucchini until it goes creamy rather than grainy.',
+      'Toss the pasta through with parmesan and enough pasta water to loosen it, and serve it warm, not hot.',
+    ],
+  },
+
+  // bonappetit.com/recipe/epi-syn-zucchini-risotto
+  // bon appétit — the grated zucchini goes in at the end so it stays green; the
+  // wine is a seasoning, and mint at the table is what makes it taste of summer.
+  {
+    id: 'zucchini-risotto',
+    title: 'Zucchini risotto',
+    blurb: 'Plain risotto with grated zucchini stirred in at the end.',
+    tags: ['dinner'],
+    minutes: 50,
+    servings: '4',
+    uses: [
+      'zucchini',
+      'rice',
+      'broth',
+      'shallots',
+      'parmesan',
+      'butter',
+      'lemon',
+      'mint',
+    ],
+    optional: ['garlic', 'peas'],
+    seasonings: ['white wine', 'olive oil', 'salt', 'black pepper'],
+    steps: [
+      'Soften the shallot in oil, add the rice, and toast it until the grains are translucent at the edges and click against the pan.',
+      'Add the wine if you have it and let it disappear, then broth a ladle at a time, stirring, for about eighteen minutes.',
+      'When the rice is nearly there, stir in the grated zucchini. It needs five minutes, no more, or it goes khaki.',
+      'Off the heat, beat in the butter, parmesan and lemon juice, cover for two minutes, then serve with torn mint on top.',
+    ],
+  },
+
+  // squash — bonappetit.com/search?q=squash (12 results, 3 here)
+  // bonappetit.com/recipe/epi-syn-yellow-squash-casserole
+  // bon appétit — sour cream becomes milk (thickened with the flour already in
+  // the recipe), and yellow squash is the same summer squash in a different coat
+  // of paint, so it is ticked as `zucchini`.
+  {
+    id: 'yellow-squash-casserole',
+    title: 'Yellow squash casserole',
+    blurb:
+      'Four pounds of summer squash under a breadcrumb crust — church-picnic food.',
+    tags: ['dinner', 'side'],
+    minutes: 65,
+    servings: '8 people',
+    uses: [
+      'zucchini',
+      'onions',
+      'bell-peppers',
+      'butter',
+      'bread',
+      'flour',
+      'broth',
+      'milk',
+    ],
+    optional: ['cheddar', 'parmesan', 'garlic'],
+    seasonings: ['salt', 'black pepper', 'vegetable oil'],
+    steps: [
+      'Slice the squash thin, salt it, and cook it down with the onion and peppers in a little oil until it has collapsed and most of the water is gone. Drain it hard.',
+      'Make a loose white sauce with the butter, flour and milk, then loosen it with the broth — it should be the texture of thick cream, not paste.',
+      'Fold the squash through with half the breadcrumbs, check the salt, and spread it in a baking dish.',
+      'Top with the rest of the breadcrumbs and butter, and bake at 180°C for thirty minutes until the top is brown and the middle bubbles.',
+    ],
+  },
+
+  // bonappetit.com/recipe/twice-roasted-squash-with-vanilla-maple-and-chile
+  // bon appétit — maple syrup becomes honey; Fresno chiles become jalapeños, and
+  // the sesame seeds are a seasoning rather than a trip to the shop.
+  {
+    id: 'twice-roasted-squash',
+    title: 'Twice-roasted squash with honey and chile',
+    blurb: 'Roasted hard, glazed with honey and vanilla, then roasted again.',
+    tags: ['side', 'dinner'],
+    minutes: 60,
+    servings: '8',
+    uses: ['winter-squash', 'honey'],
+    optional: ['jalapeno-peppers', 'peanuts', 'rice'],
+    seasonings: ['vanilla', 'sesame seeds', 'olive oil', 'salt'],
+    steps: [
+      'Cut the squash into wedges — no need to peel kabocha — and roast them at 230°C in oil and salt for twenty minutes until the edges are browned.',
+      'Warm the honey with the vanilla and a splash of water until it is a thin glaze.',
+      'Brush the hot wedges with the glaze and put them back in for another ten minutes; they should go dark and sticky at the tips.',
+      'Scatter thin slices of chile and toasted sesame over them while they are still hot, and serve them warm rather than piping.',
+    ],
+  },
+
+  // bonappetit.com/recipe/butternut-squash-coffee-cake
+  // bon appétit — no swap; the butternut is grated into the batter rather than
+  // puréed, so the crumb stays loose and the top crackles.
+  {
+    id: 'butternut-squash-coffee-cake',
+    title: 'Butternut squash coffee cake',
+    blurb: 'Grated butternut in a spiced crumb cake with a streusel lid.',
+    tags: ['breakfast', 'snack'],
+    minutes: 80,
+    servings: '12 squares',
+    uses: ['winter-squash', 'flour', 'sugar', 'butter', 'eggs'],
+    optional: ['cream-cheese', 'milk', 'pumpkins'],
+    seasonings: [
+      'pumpkin pie spice',
+      'cinnamon',
+      'vanilla',
+      'baking powder',
+      'vegetable oil',
+      'salt',
+    ],
+    steps: [
+      'Rub cold butter into flour, sugar, salt and a spoon of pumpkin pie spice until it clumps, and put the streusel in the fridge while you make the batter.',
+      'Beat the eggs with the sugar until pale, then stream in the oil, add the grated squash and vanilla, and fold in the flour and baking powder.',
+      'Spread the batter in a lined tin, break the streusel over the top in lumps rather than an even layer, and bake at 175°C for about an hour.',
+      'A skewer should come out with a crumb or two on it. Cool it in the tin — this cake is better the next day.',
+    ],
+  },
+
+  // radishes — bonappetit.com/search?q=radish (11 results, 3 here)
+  // bonappetit.com/recipe/radish-rainbow-salad
+  // bon appétit — Piave becomes parmesan, which is the harder, saltier half of
+  // the same idea.
+  {
+    id: 'radish-salad-rainbow',
+    title: 'Radish salad with parmesan and basil',
+    blurb: 'Raw radishes, lemon, basil and shaved parmesan — cold and peppery.',
+    tags: ['side', 'lunch'],
+    minutes: 15,
+    servings: '4',
+    uses: ['radishes', 'lemon', 'parmesan', 'basil'],
+    optional: ['bread', 'butter', 'cucumbers'],
+    seasonings: ['flaky salt', 'black pepper', 'olive oil'],
+    steps: [
+      'Slice the radishes as thin as you can — a mandoline if you have one, otherwise patience — and leave the small ones whole or halved.',
+      'Salt them lightly and squeeze lemon over, and let them sit five minutes so they soften without losing their snap.',
+      'Shave the parmesan over in big curls and tear the basil in with it.',
+      'Oil, flaky salt and pepper at the table, with bread and butter on the side if this is lunch.',
+    ],
+  },
+
+  // bonappetit.com/recipe/epi-syn-radishes-with-herbed-salt-and-olive-oil-56389336
+  // bon appétit — no swap; the herb salt is made from the garden's own herbs and
+  // keeps in a jar for the rest of the radish season.
+  {
+    id: 'radishes-herbed-salt',
+    title: 'Radishes with herbed salt',
+    blurb: 'A jar of green herb salt, a bowl of radishes and good oil.',
+    tags: ['snack', 'side'],
+    minutes: 15,
+    servings: '8 as a snack',
+    uses: [
+      'radishes',
+      'garlic',
+      'chives',
+      'parsley',
+      'tarragon',
+      'oregano',
+      'lemon',
+    ],
+    optional: ['butter', 'bread', 'dill'],
+    seasonings: ['sea salt', 'peppercorns', 'olive oil'],
+    steps: [
+      'Chop the herbs finely and rub them into coarse salt with the garlic and lemon zest. Do it by hand or in a mortar — a machine turns it into paste.',
+      'Spread the salt on a plate to dry for ten minutes while you trim and halve the radishes, cut side down for the big ones.',
+      'Put the oil in a little bowl and the salt in another, and put both on the table with the radishes.',
+      'Dip, crunch, repeat. The salt keeps for weeks in a jar and is the reason to grow radishes at all.',
+    ],
+  },
+
+  // bonappetit.com/recipe/radish-raita
+  // bon appétit — yogurt becomes mayonnaise, which is the closest thing in the
+  // fridge to something thick, sour and cold; the lime is a lemon.
+  {
+    id: 'radish-raita',
+    title: 'Radish raita',
+    blurb: 'Grated radish, chile and mint in something cold and sour.',
+    tags: ['side', 'snack'],
+    minutes: 10,
+    servings: '1½ cups',
+    uses: ['radishes', 'onions', 'mint', 'lemon', 'mayonnaise'],
+    optional: ['cucumbers', 'tomatoes', 'jalapeno-peppers'],
+    seasonings: ['chile', 'salt', 'olive oil'],
+    steps: [
+      'Grate the radishes coarsely, salt them in a sieve and leave them ten minutes, then squeeze — otherwise the raita turns pink and thin.',
+      'Stir them into the mayonnaise with finely chopped onion, mint, a minced green chile and a good squeeze of lemon.',
+      'Taste it: it should be sharper and saltier than you think, because it is going next to something rich.',
+      'Oil and a few extra gratings of radish on top, and serve it cold.',
     ],
   },
 ];

@@ -170,8 +170,9 @@ export const summaryLine = (counts: RecipesCounts): string => {
  * The line above the browse cards.
  *
  * This list is not a promise, so it says plainly what it is: recipes that use a
- * ticked ingredient and are still short. Without it, ticking one thing (cabbage)
- * would answer with an almost-empty page.
+ * ticked ingredient and are further off than one ingredient — two bits short, or
+ * one bit short of a dish that would only be reached through stand-ins. Without
+ * it, ticking one thing (cabbage) would answer with an almost-empty page.
  */
 export const featuredLine = (counts: RecipesCounts): string =>
-  `${counts.featured} of the ${counts.using} recipes that use your picks need two or more things`;
+  `${counts.featured} of the ${counts.using} recipes that use your picks are further off than one ingredient`;

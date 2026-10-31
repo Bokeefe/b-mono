@@ -18,8 +18,11 @@ import type { Ingredient, RecipesPayload } from './recipes.types';
  *     `IngredientGroup` gained `allAtOnce` (the "tick all" control).
  * 4 — `RecipeMatch` gained `garden` (the picked garden crops a recipe eats),
  *     which is now the first ordering signal behind "cook it now".
+ * 5 — `RecipeMatch` gained `exactGarden` (the same list with the stand-ins
+ *     taken out), the second ordering signal, and a one-away promise now has
+ *     to be anchored in at least one exact ingredient.
  */
-export const RECIPES_SCHEMA_VERSION = 4;
+export const RECIPES_SCHEMA_VERSION = 5;
 
 /**
  * Builds the pantry once (it reads the planting-calendar dataset) and delegates

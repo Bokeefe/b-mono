@@ -147,8 +147,8 @@ describe('recipes matching', () => {
     const shown = [...matches, ...featured].map((match) => match.recipe.id);
 
     expect(new Set(shown).size).toBe(shown.length);
-    expect(matches.every((match) => match.missing.length <= 1)).toBe(true);
-    expect(featured.every((match) => match.missing.length >= 2)).toBe(true);
+    expect(matches.every(isReachable)).toBe(true);
+    expect(featured.every((match) => !isReachable(match))).toBe(true);
     expect(counts.featured).toBe(featured.length);
     // Both lists are cut from the same ranking, so together they cannot exceed it.
     expect(matches.length + featured.length).toBeLessThanOrEqual(counts.using);
@@ -193,6 +193,41 @@ describe('recipes matching', () => {
     expect(pbj.garden).toEqual([]);
   });
 
+  it('never lets a stand-in outrank your own crop — the radish case', () => {
+    // Radishes can stand in for root vegetables, so "roasted root vegetables"
+    // (radishes for carrots *and* potatoes, plus onions) used to be the one
+    // promise card here, sitting above the radish salad.
+    const ranked = rank(['radishes']);
+    const { matches, featured } = selectRecipes(ranked, RECIPES.length);
+
+    expect(matches).toEqual([]);
+    expect(featured[0].recipe.id).toBe('radish-salad-rainbow');
+    expect(featured[0].exactGarden).toEqual(['radishes']);
+
+    const tray = find(ranked, 'roasted-root-vegetables') as RecipeMatch;
+    // A garden crop either way; only the salad eats it as itself.
+    expect(tray.garden).toEqual(['radishes']);
+    expect(tray.exactGarden).toEqual([]);
+    expect(isReachable(tray)).toBe(false);
+    // Radishes for two vegetables and an onion missing is not "one away".
+    expect(tray.required.filter((match) => !match.exact).length).toBe(3);
+    expect(ranked.indexOf(tray)).toBeGreaterThan(
+      ranked.findIndex((match) => match.recipe.id === 'radish-salad-rainbow'),
+    );
+  });
+
+  it('still promises a dish with a stand-in while something in it is exact', () => {
+    // Ticking potatoes as well anchors the tray: now it really is one onion
+    // away, so the stand-in for carrots stops holding it back.
+    const ranked = rank(['potatoes', 'radishes']);
+    const tray = find(ranked, 'roasted-root-vegetables') as RecipeMatch;
+
+    expect(tray.missing).toEqual(['onions']);
+    expect(tray.garden).toEqual(['potatoes']);
+    expect(tray.exactGarden).toEqual(['potatoes']);
+    expect(isReachable(tray)).toBe(true);
+  });
+
   it('lifts the garden to the top of both lists — the bok choy case', () => {
     // A full fridge and cupboard, then one crop: everything using that crop
     // has to come before anything that cannot.
@@ -213,8 +248,9 @@ describe('recipes matching', () => {
       }
     }
 
-    // Needs garlic and ginger as well, so it is a browse card — at the top.
-    expect(featured[0].recipe.id).toBe('bok-choy-stir-fry');
+    // Two bok choy cards need a couple of things each; the one that eats most of
+    // a full cupboard is the one that tops the browse list.
+    expect(featured[0].recipe.id).toBe('bok-choy-sweet-potato-ginger');
     expect(featured[0].garden).toEqual(['bok-choy']);
   });
 

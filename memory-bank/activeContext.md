@@ -3,20 +3,216 @@
 > Current work focus, recent changes, next steps. Update this file at the end of
 > every meaningful session.
 
+## Session snapshot — 2026-10-31 (m) — recipes: a stand-in never leads
+
+- **Ask:** with only `radishes` ticked the page opened on "Roasted root
+  vegetables — needs onions", whose rows were `⇄ Carrots — using Radishes for
+  carrots` and `⇄ Potatoes — using Radishes for potatoes`; the user wanted
+  "Radish salad with parmesan and basil" on top instead. So: a substitution must
+  not buy a card a place ahead of a real match.
+- **Cause, two parts.** `isReachable` promised anything one ingredient short,
+  stand-ins and all, so the tray was the *only* promise card for a single radish
+  tick; and `garden` counted stand-ins, so the tray tied with the radish dishes on
+  "garden crops used" and won the next key on closeness (1 missing vs their 3-6).
+- **The blunt fix was measured and rejected.** "One away means one missing and no
+  stand-ins" cost kitchen-only 17 of its 50 one-away cards (spinach-rice
+  casserole, veggie scramble, …) and pushed some of them off the 12-card browse
+  cap, i.e. off the page. What shipped instead (`/tmp/gi-probe2.ts`):
+  - `isReachable` still promises every cookable recipe, and a one-away card must
+    now be **anchored** in at least one exact ingredient — a dish that is nothing
+    but stand-ins plus a missing item browses. `kale-chips`-style "one missing,
+    nothing swapped" still passes.
+  - Both orderings gained `exactGarden` (garden crops used as themselves) and
+    fewest-stand-ins (`byUse`) straight after `garden`, so more of your crops
+    still wins, and inside that the crop as itself wins.
+- **Payload:** `RecipeMatch.exactGarden: string[]` (a subset of `garden`),
+  `schemaVersion` 4 → **5** (recorded in `recipes.service.ts`). Nothing else
+  moved: 109 pantry ids, 182 recipes, 8 families, 4 staples.
+- **Page:** `RecipeCard` takes `browse` instead of re-deriving `far` from
+  `missing.length` — the list a card arrives in *is* the gate's verdict, and the
+  page should not hold a second copy of it. The browse line now reads "…are
+  further off than one ingredient"; the empty-promise note and the footer say a
+  dish reached only through stand-ins does not count.
+- **Verified over the wire** (API rebuilt, restarted on `:4171`):
+  `?have=radishes` → 0 promised, browse opens Radish salad / Radish raita /
+  Radishes with herbed salt (`exactGarden=['radishes']`) with the tray below
+  (`exactGarden=[]`, `missing=[onions]`); `?have=potatoes,radishes` → the tray is
+  promised again, one onion away and anchored on potatoes; kitchen-only unchanged
+  at **12 ready / 50 one away** with the same twelve `cook it now` cards;
+  `?have=cabbage` unchanged at 0 ready / 2 one away with the same twelve browse
+  cards in the same order; six crops unchanged at 2 / 5 with `Ribollita` first;
+  whole pantry 182/182. `/tmp/re-measure.mjs` → `/tmp/re-measure.txt`.
+- **Tests:** 33 in `src/recipes` (was 31). Two new ones pin the radish case and
+  the anchoring rule; `splits one ranking into two lists` now asserts the gate
+  (`isReachable`) on both lists rather than `missing >= 2`, which stopped being
+  the same thing.
+- **Docs:** Recipes README (intro, the gate paragraph, both ordering tables, a new
+  "as themselves before as a stand-in" section, two behaviour bullets, the
+  measured lines, 33 tests), `progress.md`, this file.
+- **Not touched:** the catalogue, the pantry, `FEATURED_LIMIT`, `summaryLine`.
+
+## Session snapshot — 2026-10-30 (l) — recipes: 26 by the glut, 156 → 182
+
+- **Ask:** "add recipes targeting certain garden things I have a lot of sometimes,
+  like this url has 3 recipes worth adding" — the URL was a bonappetit.com
+  **search** (`?q=bok choy`), and the follow-up list was tomatoes, cabbage,
+  cucumbers, green beans, spinach, zucchini, squash, radish. So the method
+  changed, not just the source: one query per crop that arrives in a heap.
+- **Harvest.** Nine search pages fetched (each ~1.2MB of HTML, recipe links in
+  the markup, no JS needed) → **102 candidate rows / 101 with a `@type: Recipe`
+  block** → `/tmp/gx-recipes.json`. One page (`bok-choy-with-chili-black-bean-paste`)
+  carries no ingredient list in its JSON-LD, so it was dropped rather than
+  guessed at. A keyword fit (`/tmp/gx-fit.mjs`, same pantry ids and seasonings
+  regex as the `(j)` pass) sorted the 101 into 26 clean / 30 near-misses / the
+  rest short of something structural, and every verdict was then read off the
+  real ingredient text (`/tmp/gx-read.mjs`), not off the matcher.
+- **26 written** at the end of the catalogue under `// garden gluts`, crop by
+  crop, each with `// bonappetit.com/search?q=<crop>` on the header and
+  `// bonappetit.com/recipe/<slug>` above the entry:
+  bok choy 3 (`grilled-bok-choy-soy-butter`, `bok-choy-sweet-potato-ginger`,
+  `provencal-bok-choy`), tomatoes 3, cabbage 3, cucumbers 2, green beans 3,
+  spinach 3, zucchini 3, squash 3, radishes 3.
+- **The user's "3 worth adding" for bok choy was checked, not assumed.** The
+  search's top two results are a garlic-and-ginger bok choy stir-fry that the
+  catalogue already carries as `bok-choy-stir-fry` — so the three written are
+  the *next* three that are genuinely different (soy butter grill, sweet potato
+  and ginger, provençal braise), and the section header says why.
+- **Cucumbers gave two, deliberately.** Every other result repeats
+  `cucumber-dill-salad` / `smashed-cucumber-salad` / `cucumber-and-feta-salad`.
+- **Swaps, all announced in the comment above the entry:** ricotta → cream
+  cheese (spinach gnocchi), yogurt → mayonnaise (spinach dip, radish raita),
+  sour cream → milk (squash casserole), almond butter → peanut butter + almonds
+  → peanuts (green beans), miso and oyster sauce → soy (two bok choy dishes),
+  bacon → turkey bacon and maple → honey (cabbage wedges, twice-roasted squash),
+  Piave → parmesan, lime → lemon, pita → bread, scallions → shallots. Olives are
+  **dropped** from the provençal bok choy and the comment says so. Three titles
+  changed to match what is actually cookable (`Grilled bok choy with soy butter`,
+  `Cabbage wedges with bacon and honey`, `Twice-roasted squash with honey and
+  chile`).
+- **Pantry untouched:** still **109** ids (71 garden + 38 kitchen), `schemaVersion`
+  still **4**, payload shape unchanged. All 26 verified over the wire —
+  whole pantry ticked → **182/182 cookable** (`/tmp/gx-verify.mjs`).
+- **One spec had to move, honestly:** `recipes.match.spec.ts` pinned the top
+  bok-choy browse card to `bok-choy-stir-fry`; the new
+  `bok-choy-sweet-potato-ginger` now outranks it because `fromPantry` counts
+  *optional* ids too and it names three ticked cupboard things to the older
+  card's two. The assertion was updated with the reason in the comment rather
+  than the optional list being trimmed to save the old expectation.
+- **Live numbers re-measured** (`/tmp/measure-live.mjs`): kitchen only → **12
+  ready / 50 one away** (was 12/43, same twelve `cook it now` cards); `?have=cabbage`
+  → `0 ready · 2 one away`, browse now `12 of the 15` (`Miracle cabbage stir-fry`
+  first, `Cabbage wedges with bacon and honey` ninth); six crops → `2 ready · 5
+  one away`, `12 of the 99` (was 83), `Ribollita` still first; `anise-hyssop` →
+  "nothing in 182 recipes". Crop-by-crop with the whole kitchen ticked: bok choy
+  cooks 1 of 3 and browses 2, cabbage 2 of 3, spinach 2 of 3, winter squash 2 of
+  2; the rest sit `one away` because their partner ingredient is a garden id
+  (garlic, dill, mint, basil, thyme) and crossing that line is one more tick.
+- **Blurbs were re-cut to the house voice.** The first draft averaged 128
+  characters against the catalogue's 79, and the four longest blurbs in the whole
+  file were all new — at 320px that is six lines under every title. All 26 were
+  tightened (mean now 66, max 75); nothing new appears in the twelve longest.
+- **Verified:** prettier (write, then clean), ESLint on `src/recipes`, `tsc
+  --noEmit`, recipes Jest **31/31** (full suite: 82/82 tests pass; the three
+  `@nestjs/testing` suites still fail *to load* on this machine's Node 24.4 —
+  pre-existing and already documented in `progress.md`), `nest build`, API
+  rebuilt and restarted on `:4171`, frontend `npm run build` + prerender green.
+- **Docs:** Recipes README — Bon Appétit bullet headed `fifty-four … in three
+  passes` with a new "by the glut" bullet listing all 26, the swap paragraph
+  extended, the diagram at 182, the three live-number paragraphs re-measured,
+  the bok-choy ordering paragraph rewritten (the promise list now *does* open
+  with a bok choy card) and a new paragraph on the per-crop verification.
+  `progress.md` — feature row 182 / 54 bonappetit, payload-summary counts, and a
+  new decision row ("a glut is the unit of the second recipe import"). This
+  snapshot.
+- **Not done:** no commit yet (5 files: catalogue, match spec, Recipes README,
+  these two memory-bank files). The 320px read of the new cards is still a human
+  job, but the blurb re-cut above removes the obvious risk; the scratch harnesses
+  (`/tmp/gx-*.mjs`, and the `/tmp/ba-*` set left over from the previous pass)
+  were deleted.
+
+## Session snapshot — 2026-10-30 (k) — recipes: the eight, second pass
+
+- **Ask:** "on 20 recipes were added?" — the follow-up was "add the eight that
+  still fit", so the Bon Appétit section went **148 → 156**.
+- **What the question actually exposed.** The first pass had told a story that did
+  not survive checking: the "47 were pasta, bread, dessert or meat" figure was
+  invented, and "the source page sits in the comment above each entry" was a
+  promise the comments did not keep (no path existed anywhere). Both were fixed
+  in (j) before a single new recipe was written — see that entry. The honest
+  count is 119 pages read, 28 written.
+- **The eight, at the end of the section under `// bon appétit, second pass`**
+  (kept as a second block so it stays obvious which dishes came from the second
+  look): `spaghetti-pomodoro`, `spaghetti-with-kale`,
+  `creamy-lemon-zucchini-pasta`, `spicy-ranch-chicken`,
+  `chicken-thighs-pearl-couscous`, `make-ahead-mashed-potatoes`,
+  `whole-lemon-bars`, `pumpkin-cheesecake-muffins`. Swaps are the ones the
+  section already makes — cream/sour cream → milk (lemon zucchini pasta,
+  make-ahead mash), yogurt → mayonnaise (ranch chicken), condensed milk → milk +
+  sugar (lemon bars) — plus two with no swap at all (pomodoro, kale spaghetti).
+  Pumpkin seeds on the muffins were dropped; the turkey and the lasagna soup
+  were turned down on the merits, not for an ingredient.
+- **`uses`/`optional` sanity.** Each new dish is cookable from the kitchen plus
+  its own crops, checked over the wire: pomodoro (tomatoes, garlic), kale
+  spaghetti (kale, garlic), lemon zucchini (zucchini, garlic), ranch chicken
+  (dill), couscous thighs (corn, tomatoes), make-ahead mash (potatoes), pumpkin
+  muffins (pumpkins), lemon bars (nothing from the garden). 8/8 `ok`.
+- **Numbers after the pass:** catalog **156**, pantry still **109** (no new ids
+  again); every chip ticked → **156/156** cookable; kitchen only → **12 ready /
+  43 one away** (was 11/40, the twelfth `cook it now` card is `Whole lemon
+  bars`); `?have=cabbage` unchanged at `0 ready · 2 one away` with the same
+  twelve-card browse list; six crops → `2 ready · 5 one away` and `12 of the 83`
+  (was 79) still starting with `Ribollita`; `anise-hyssop` now says "nothing in
+  156 recipes".
+- **Verified:** prettier (write, then clean), ESLint, `tsc --noEmit`, Jest
+  **31/31**, `nest build`, API rebuilt and restarted on `:4171`, live payload
+  re-measured with `/tmp/measure-live.mjs` and `/tmp/check-new-eight.mjs`.
+- **Docs:** Recipes README — "twenty" → "twenty-eight" with both batches listed
+  and the two rejected dishes named, `148` → `156` in the diagram and the three
+  live lines, `12 of the 83`, `12 ready / 43 one away`, the twelve `cook it now`
+  titles, and an explicit note that the jsdom mount was done at 148 while the
+  cabbage/six-crop numbers were re-read from the payload at 156. `progress.md`
+  feature row + decision row. This snapshot.
+- **Not done:** no commit yet; nobody has read the 28 new cards at 320px —
+  `pumpkin-cheesecake-muffins` and `toasted-orzo-chicken-soup` are the longest
+  blurbs in the section and the likeliest to wrap badly.
+
 ## Session snapshot — 2026-10-30 (j) — recipes: 20 from bonappetit.com
 
 - **Ask:** "please take recipes from here too: https://www.bonappetit.com/recipes"
 - **Read the site instead of guessing at it.** The recipes index page (2.8MB,
-  no paywall on the HTML) links 119 recipe pages, and each recipe page carries a
-  `@type: Recipe` JSON-LD block — name, full `recipeIngredient` list, yield,
-  time. A one-off script (`/tmp/ba-harvest.mjs`) fetched all 119 and wrote
+  no paywall on the HTML) links **119** recipe pages, and each recipe page
+  carries a `@type: Recipe` JSON-LD block — name, full `recipeIngredient` list,
+  yield, time. A one-off script (`/tmp/ba-harvest.mjs`) fetched all 119 and wrote
   `/tmp/ba-recipes.json`; a second script (`/tmp/ba-fit.mjs`) matched every
   ingredient against the pantry with a keyword map, so the shortlist was those
   dishes whose **main** ingredient is already a pantry id. That is why the
   titles are the magazine's own spellings (`Frico'ed Brussels sprouts`,
-  `BA's best mashed potatoes`, `Orecchiette with fresh corn alfredo`) — 47 of
-  the 119 were pasta, bread, dessert or meat-centerpiece pages we cannot cook
-  and did not take.
+  `BA's best mashed potatoes`, `Orecchiette with fresh corn alfredo`).
+- **20 of the 119 were taken in this pass.** An audit on 2026-10-30 (after it had
+  claimed "47 were pasta, bread, dessert or meat" — a number that came from
+  nowhere) re-ran the fit with plural-tolerant matching (`tomatoes`,
+  `brussels sprouts` all failed the first regex, which inflated every gap), the
+  real 109 ids from the live API, and the seasonings excluded. The keyword map
+  is still only an approximation — it rated "lasagna soup with sausage" clean —
+  so the verdicts below come from reading the ingredient lists, not from the
+  script. What actually fits with the same kind of swap: **spaghetti with
+  pomodoro sauce** and **spaghetti with kale and garlic** (no swap at all),
+  creamy lemon zucchini pasta (cream → milk), spicy ranch chicken (yogurt →
+  mayonnaise), make-ahead mashed potatoes (sour cream → milk), grilled chicken
+  thighs with pearl couscous (clean), whole lemon bars and pumpkin cheesecake
+  muffins (condensed milk → milk + sugar; dessert, but so are the biscuits).
+  Rejected on the merits: Alton Brown's whole brined turkey (the pantry's
+  `turkey` is ground/leftover, not a 16-lb bird) and lasagna soup (sausage,
+  ricotta). The rest of the 91 need anchovy, pancetta, guanciale, yeast,
+  chocolate, coconut, oysters, shrimp, salmon, lamb or sausage.
+- **The source-path promise was empty until it was made true.** The section
+  header and the README both said "the source page sits in the comment above
+  each entry", but the comments only described the dish (`// bon appétit —
+  heavy cream becomes milk`) — there was no path anywhere, unlike the Blue Zones
+  entries which carry `bluezones.com/recipe/<slug>`. All 20 now have a
+  `// bonappetit.com/recipe/<slug>` line above the swap note (the primavera entry
+  had no comment at all), and all 20 paths were fetched and returned **200**.
+  Inserting the first one also duplicated a `{`; prettier caught it immediately.
 - **Added 20 — 128 → 148** as a new `// bon appétit` section at the end of
   `recipes.catalog.ts`: Perfect pasta primavera, Creamy pumpkin pasta,
   Orecchiette with fresh corn alfredo, Pasta with fresh tomato sauce (no-cook),
@@ -80,9 +276,10 @@
   away — out of 148 recipes`, `10 of the 12 recipes…`, `2 ready to cook · 5 one
   ingredient away` / `12 of the 79`, `11 ready to cook · 40 one ingredient
   away — out of 148 recipes` with eleven `cook it now` cards). `progress.md`
-  feature row + four decision-table rows; this snapshot.
+  feature row + decision rows; this snapshot.
 - **Not done:** no commit yet; nobody has read the new cards at 320px, and the
-  blurbs here run longer than the Moosewood ones.
+  blurbs here run longer than the Moosewood ones. The eight dishes this audit
+  found were written in (k), above.
 
 ## Session snapshot — 2026-10-30 (i) — recipes: 20 from the Moosewood Cookbook
 

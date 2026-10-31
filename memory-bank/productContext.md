@@ -78,7 +78,9 @@ not surfaced on Home (see `progress.md`).
 - **The server decides, the page phrases.** Matching, families, aliases and
   staples live in `nest-server/src/recipes/`, never in React.
 - A substitution is **announced** (`using shallots for onions`), and anything the
-  recipe merely *likes* is an optional chip, never a blocker.
+  recipe merely *likes* is an optional chip, never a blocker. It is also never a
+  shortcut: a dish that only reaches your crop through a stand-in ranks below
+  every dish that uses the crop itself, and is not promised as "one away".
 
 ## Product principles to preserve
 

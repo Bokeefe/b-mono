@@ -123,6 +123,15 @@ export interface RecipeMatch {
    * `recipes.match.ts` put this ahead of everything but "cook it now".
    */
   garden: string[];
+  /**
+   * The same list narrowed to crops used **as themselves**, no stand-in.
+   *
+   * A subset of `garden`: ticking radishes and potatoes gives "roasted root
+   * vegetables" a garden of one either way, but only the potato is exact, so
+   * the radish salad that wants radishes as radishes outranks the tray that
+   * would be radishes pretending to be carrots.
+   */
+  exactGarden: string[];
 }
 
 export interface RecipesCounts {
@@ -134,7 +143,7 @@ export interface RecipesCounts {
   cookable: number;
   /** Of those, how many are short exactly one required ingredient. */
   oneAway: number;
-  /** Recipes in `featured` — they use a ticked ingredient but need two or more. */
+  /** Recipes in `featured` — they use a ticked ingredient and are further off. */
   featured: number;
   /** Every recipe that uses at least one ticked ingredient, before the gate. */
   using: number;
@@ -150,15 +159,17 @@ export interface RecipesPayload {
   /** The selection actually used (unknown ids and aliases resolved away). */
   have: string[];
   /**
-   * Ranked: cookable first, then one ingredient away. Recipes that need two or
-   * more things are left out of `matches` — that list is a promise, not a
-   * browse — and appear in `featured` instead.
+   * Ranked: cookable first, then one ingredient away (anchored in something
+   * exact). Recipes that need two or more things — or one thing on top of a
+   * dish that is only stand-ins — are left out of `matches`, which is a promise
+   * rather than a browse, and appear in `featured` instead.
    */
   matches: RecipeMatch[];
   /**
    * The browse half, and the reason a single tick is not a dead end: every
-   * recipe that uses something you ticked but needs two or more things, closest
-   * first, capped at `FEATURED_LIMIT` (`recipes.match.ts`).
+   * recipe that uses something you ticked and is further off than one
+   * ingredient — garden-first, then the ones that eat the crop as itself, then
+   * closest — capped at `FEATURED_LIMIT` (`recipes.match.ts`).
    */
   featured: RecipeMatch[];
   counts: RecipesCounts;

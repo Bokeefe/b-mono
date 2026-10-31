@@ -111,6 +111,14 @@ const countFromPantry = (matches: PantryMatch[]): number =>
       .filter((id): id is string => id !== null),
   ).size;
 
+/** Required ingredients covered by a family stand-in instead of by themselves. */
+const countSwaps = (required: PantryMatch[]): number =>
+  required.filter((match) => match.have !== null && !match.exact).length;
+
+/** Required ingredients the pantry covers exactly — no stand-in anywhere. */
+const countExact = (required: PantryMatch[]): number =>
+  required.filter((match) => match.exact).length;
+
 /**
  * Which of the picked **garden** crops this recipe leans on, in recipe order.
  *
@@ -130,6 +138,36 @@ const gardenPicks = (
 ];
 
 /**
+ * The same crops, narrowed to the ones used **as themselves**.
+ *
+ * `garden` says "this card eats something you picked"; this says "it eats that
+ * crop, not a stand-in for it". A radish standing in for potatoes is real use,
+ * but a dish built on radishes is a better answer when radishes are the glut —
+ * which is why both orderings read this list after `garden`.
+ */
+const exactGardenPicks = (
+  required: PantryMatch[],
+  groups: Map<string, IngredientGroupId>,
+): string[] =>
+  gardenPicks(
+    required.filter((match) => match.exact),
+    groups,
+  );
+
+/**
+ * The two signals every ordering shares: the garden first, then how much of it
+ * is used as itself rather than by substitution, then the fewer stand-ins.
+ *
+ * A stand-in is announced and counted as cover, never as a shortcut: a card
+ * built on radishes standing in for potatoes is a real suggestion, but it waits
+ * behind every card that eats the radishes you picked.
+ */
+const byUse = (a: RecipeMatch, b: RecipeMatch): number =>
+  b.garden.length - a.garden.length ||
+  b.exactGarden.length - a.exactGarden.length ||
+  countSwaps(a.required) - countSwaps(b.required);
+
+/**
  * Match and rank every recipe against the pantry.
  *
  * Recipes that use none of the picked ingredients are dropped — with an empty
@@ -137,10 +175,11 @@ const gardenPicks = (
  * of a wall of cards.
  *
  * The order is: cookable first (a promise, not a preference), then the recipes
- * that eat the garden you picked, then the best covered, then the ones that
- * touch more of the pantry, then quickest, then alphabetical. Garden use sits
- * above `score` on purpose: "your courgettes, and they're nearly there" beats
- * "all shelf-stable, every one exact".
+ * that eat the garden you picked, then the ones eating it as itself rather than
+ * through a stand-in, then the best covered, then the ones that touch more of
+ * the pantry, then quickest, then alphabetical. Garden use sits above `score`
+ * on purpose: "your courgettes, and they're nearly there" beats "all
+ * shelf-stable, every one exact".
  */
 export const rankRecipes = (context: MatchContext): RecipeMatch[] => {
   const have = new Set(context.have);
@@ -175,13 +214,14 @@ export const rankRecipes = (context: MatchContext): RecipeMatch[] => {
         .map((match) => match.id),
       fromPantry,
       garden: gardenPicks(required, groups),
+      exactGarden: exactGardenPicks(required, groups),
     });
   }
 
   return matches.sort(
     (a, b) =>
       Number(b.cookable) - Number(a.cookable) ||
-      b.garden.length - a.garden.length ||
+      byUse(a, b) ||
       b.score - a.score ||
       b.fromPantry - a.fromPantry ||
       a.recipe.minutes - b.recipe.minutes ||
@@ -196,11 +236,21 @@ export const rankRecipes = (context: MatchContext): RecipeMatch[] => {
  * or one shop away. Everything further off goes in `featured`, which exists so
  * that ticking a single thing ("cabbage") still answers with cabbage recipes
  * instead of an empty column.
+ *
+ * A stand-in is cover, never a shortcut. One missing ingredient is still one
+ * missing ingredient when the rest of the dish is exactly what you have — but
+ * when the dish has nothing exact left, "one ingredient away" is describing a
+ * recipe you would not be cooking as written at all (tick only radishes and
+ * "roasted root vegetables" is radishes standing in for carrots *and* potatoes,
+ * plus onions). Those browse instead.
  */
-export const isReachable = (match: RecipeMatch): boolean =>
-  match.missing.length <= 1;
+export const isReachable = (match: RecipeMatch): boolean => {
+  if (match.missing.length === 0) return true;
+  if (match.missing.length > 1) return false;
+  return countSwaps(match.required) === 0 || countExact(match.required) > 0;
+};
 
-/** How many "needs two or more" recipes ride along under the gate. */
+/** How many further-off recipes ride along under the gate. */
 export const FEATURED_LIMIT = 12;
 
 /**
@@ -211,19 +261,21 @@ export const FEATURED_LIMIT = 12;
  *
  * Garden use leads even over closeness: a recipe that needs the bok choy you
  * just ticked is a better suggestion than one built from shelf-stable things,
- * however many other bits it wants.
+ * however many other bits it wants. Inside that, `byUse` prefers the cards that
+ * eat the crop as itself — the radish salad over the tray of radishes standing
+ * in for potatoes — so a substitution never outranks a real match.
  */
 const byGardenThenCloseness = (a: RecipeMatch, b: RecipeMatch): number =>
-  b.garden.length - a.garden.length ||
+  byUse(a, b) ||
   a.missing.length - b.missing.length ||
   b.fromPantry - a.fromPantry ||
   a.recipe.minutes - b.recipe.minutes ||
   a.recipe.title.localeCompare(b.recipe.title);
 
 export interface RecipeSelection {
-  /** Within reach now: cookable, or one ingredient short. */
+  /** Within reach now: cookable, or one ingredient short and anchored. */
   matches: RecipeMatch[];
-  /** Uses a ticked ingredient but needs two or more. Garden-first. */
+  /** Uses a ticked ingredient and is further off. Garden-first, stand-ins last. */
   featured: RecipeMatch[];
   counts: RecipesCounts;
 }

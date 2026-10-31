@@ -92,6 +92,12 @@ export interface RecipeMatch {
    * backend already ordered both lists by this, so do not re-sort.
    */
   garden: string[];
+  /**
+   * The same list, minus the crops covered by a stand-in. Also ordered on
+   * server-side: a dish built on your crop comes before one that only reaches
+   * it by substitution.
+   */
+  exactGarden: string[];
 }
 
 export interface RecipesCounts {
@@ -101,7 +107,7 @@ export interface RecipesCounts {
   matches: number;
   cookable: number;
   oneAway: number;
-  /** Recipes in `featured` — they use a ticked ingredient but need two or more. */
+  /** Recipes in `featured` — they use a ticked ingredient and are further off. */
   featured: number;
   /** Every recipe that uses at least one ticked ingredient, before the gate. */
   using: number;
@@ -119,8 +125,9 @@ export interface RecipesPayload {
   /** Cookable first, then one ingredient away. Nothing further off. */
   matches: RecipeMatch[];
   /**
-   * The browse half: uses something you ticked but needs two or more, closest
-   * first. This is why ticking one thing still returns a list.
+   * The browse half: uses something you ticked and is further off than one
+   * ingredient, garden-first then closest. This is why ticking one thing still
+   * returns a list.
    */
   featured: RecipeMatch[];
   counts: RecipesCounts;

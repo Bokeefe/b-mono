@@ -145,13 +145,22 @@ controller just returns what the service gives it. Two payoffs:
 **One ranking, several named lists.** The recipes page proved the useful shape:
 `rankRecipes` scores every recipe once, then a *selection* function
 (`selectRecipes`) splits that one ranking into lists with different promises —
-`matches` (cookable or one ingredient away: a hard claim) and `featured`
+`matches` (cookable, or one ingredient away *and* anchored in something exact: a
+hard claim) and `featured`
 (uses what you ticked, still short: a browse, capped and sorted fewest-missing
 first) — and returns the counts that word them (`catalog`, `matches`, `cookable`,
 `oneAway`, `featured`, `using`). Filtering in the view instead would let a card
 appear twice or in neither list, and would let the page's wording drift from the
 ranking. Generalises well: whenever a page needs "the strict answer" *and* "more
 like this", keep the gate and the browse list as separate server-side arrays.
+
+**Cover is not a claim.** The recipes matcher lets a family stand-in satisfy a
+requirement (`radishes` for `potatoes`) and announces it, but a substitution never
+buys a better position: a one-away promise needs at least one exact ingredient,
+and both lists order by *native* use of the picked crops (`exactGarden`) before
+they fall back to closeness. Deleting the families instead would have been
+simpler and wrong — the swap is a real kitchen move — so the rule lives in the
+ranking, where it can be measured, rather than in the page's wording.
 
 **Capability flags travel with the data.** The recipes pantry's `allAtOnce` flag
 is why the page can render a `tick all 38` control on *Fridge & cupboard* and
