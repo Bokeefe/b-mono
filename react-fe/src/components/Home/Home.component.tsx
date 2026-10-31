@@ -27,9 +27,14 @@ const links: HomeLink[] = [
   { route: "slomo", label: "slomo\nworld" },
   { route: "lunch", label: "lunch\napp" },
   { route: "text-corpse", label: "text\ncorpse" },
-  { route: "planting-calendar", label: "denver\nplanting\ncalendar", small: true },
+  {
+    route: "planting-calendar",
+    label: "denver\nplanting\ncalendar",
+    small: true,
+  },
   { route: "resume", label: "résumé" },
   { route: "about", label: "about" },
+  { route: "recipes", label: "garden recipe builder" },
 ];
 
 const Home = () => {
