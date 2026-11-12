@@ -30,7 +30,7 @@ const links: HomeLink[] = [
   {
     route: "planting-calendar",
     label: "denver\nplanting\ncalendar",
-    small: true,
+    small: false,
   },
   { route: "resume", label: "résumé" },
   { route: "about", label: "about" },

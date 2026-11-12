@@ -6,7 +6,7 @@ exactly one ingredient short, then — under a separate heading — everything e
 that uses what you ticked, the ones that eat your garden first and as themselves
 before as a stand-in. Route: `/recipes`.
 
-The pantry has **two** sections, not three: _From the garden_ (71 crops, derived)
+The pantry has **two** sections, not three: _From the garden_ (56 crops, derived)
 and _Fridge & cupboard_ (38 hand-authored items). The old third section,
 _Extras_, held butter, the named cheeses, cans and condiments — but nobody files
 butter separately from the fridge, so it was folded in and the seeds were
@@ -23,13 +23,20 @@ ingredient away) stays exact because it is a different, clearly-marked list.
 The garden half of the pantry is not maintained here: it is derived from the
 Denver planting calendar's crop list
 (`nest-server/src/planting-calendar/data/co-englewood.json`), so the page knows
-about okra and tomatillos and salsify and nothing the calendar cannot grow.
+about okra and tomatillos and nothing the calendar cannot grow. The rows held
+back are the ones that are not a fact about dinner, listed in `GARDEN_EXCLUDED`:
+tobacco, cannabis, marigolds and comfrey (not food), the herbs that only ever
+season a dish (anise hyssop, borage, chervil, lavender, lemon balm, lemon
+verbena, lovage, marjoram, rosemary, salad burnet, savory, tarragon), plus
+salsify, watercress and turmeric. A recipe that wants one of those herbs still
+says so — on the card's `seasonings` line, which is displayed but never matched,
+because a sprig of rosemary is not the reason you cook something.
 
 ## Where the recipes come from
 
 All hand-authored, in `nest-server/src/recipes/recipes.catalog.ts`, in sections
 named after the crop they serve (zucchini, tomatoes, kale, chard, cucumbers,
-tofu, cabbage), then three imported sections:
+tofu, cabbage), then four imported sections:
 
 - **Blue Zones** — twenty dishes adapted from the [Blue Zones recipe
   archive](https://www.bluezones.com/recipes/): ribollita, Tuscan beans, Greek
@@ -89,6 +96,30 @@ tofu, cabbage), then three imported sections:
   bok choy stir-fry, most of the cucumber salads) were left alone rather than
   duplicated.
 
+- **New York Times Cooking** — twenty-six more, the same glut-first pass against
+  [cooking.nytimes.com](https://cooking.nytimes.com/): nine searches, one per
+  glut crop, the first page of each read, **142** recipe pages fetched and parsed
+  the same way (`@type: Recipe`), twenty-six written. Bok choy: charred bok choy
+  and white beans, soy-braised tofu with bok choy, ginger-scallion tofu with
+  greens. Tomatoes: tomato cheddar toasts, roasted tomato and white bean stew,
+  chicken with tomato and basil. Cabbage: roasted cabbage with parmesan and
+  peanuts, parmesan cabbage soup, yamitsuki cabbage. Cucumbers: cucumber and
+  avocado salad, cucumber salad with soy and ginger — two rather than three,
+  because the rest of that page is `smashed-cucumber-salad` under a different
+  vinegar. Green beans: cacio e pepe green beans, green beans with orzo, lemon
+  and feta, marinated green beans. Spinach: one-pan orzo with spinach and feta,
+  spinach gomaae, spinach and tofu stir-fry. Zucchini: zucchini with shallots and
+  crumbs, zucchini butter pasta, crustless zucchini and feta quiche. Squash:
+  squash on toast, butternut squash pasta with bacon, roasted squash and chickpeas
+  with hot honey. Radishes: butter-stewed radishes, radish sandwiches with butter
+  and salt, roasted radishes. The swaps are the ones the pantry already knows —
+  maple syrup → honey, ricotta and crème fraîche → feta, scallions → shallots,
+  bacon → turkey bacon, walnuts → peanuts, pecorino → parmesan — and anchovy stays
+  a seasoning, the way it is in the kale pesto. What was turned down was turned
+  down for the main ingredient, not for a herb: the salmon, shrimp, sausage and
+  kielbasa sheet-pans, the gochujang and miso glazes, the ramen-and-dumpling
+  soups.
+
 The rule for admitting a recipe from anywhere is the same, and it is the pantry
 that decides: **the main ingredient has to be something a cook can already
 tick**, and the dish has to be cookable with what the catalogue can say. Blue
@@ -116,7 +147,8 @@ lime is lemon, pita is bread, and the olives on the Provençal bok choy are left
 off the dish and said so in the comment. Each entry carries its source page in a
 comment above it. None of the imports introduced a new checkbox: a recipe may only
 name ids the pantry already has, which the catalogue spec enforces — the last four
-imports added 94 recipes and 0 ingredients, and the pantry is still 109 ids.
+imports added 94 recipes and 0 ingredients, and the pantry is unchanged at 94 ids
+(56 crops from the calendar + 38 groceries).
 
 Names and page numbers were checked against the Internet Archive's full-text
 index of both editions before anything was written, which is why the titles are
@@ -134,8 +166,8 @@ bacon and honey` — rather than advertising something the pantry cannot cook.
 ## Data flow
 
 ```
-recipes.ingredients.ts  (71 garden crops ← planting-calendar dataset, + 38 groceries)
-        │                       recipes.catalog.ts  (182 hand-written recipes)
+recipes.ingredients.ts  (56 garden crops ← planting-calendar dataset, + 38 groceries)
+        │                       recipes.catalog.ts  (208 hand-written recipes)
         ▼                                     │
    GET /api/recipes[?have=tomatoes,eggs,…] ────┴──▶ payload
         │                                        { schemaVersion, groups, ingredients,
@@ -244,7 +276,7 @@ appends `?have=` only when the list is non-empty.
   The prerenderer has no `window`, so `loadSelection` guards on
   `typeof window === "undefined"`.
 - **Ids the catalogue no longer has are dropped** once the payload arrives, so a
-  renamed crop cannot leave a phantom in the `n ticked of 109` count.
+  renamed crop cannot leave a phantom in the `n ticked of 94` count.
 - **Nothing ticked means nothing listed.** The empty state says so; the API also
   returns zero matches for an empty `have`, so a stale payload cannot leak a card
   into the empty state while the next request is in flight.
@@ -299,37 +331,42 @@ appends `?have=` only when the list is non-empty.
   plus the garden signal itself: only picked crops count, a garden recipe outranks
   a nearer cupboard-only one, and the bok-choy case leads the browse list (now
   with the glut pass's baby bok choy / sweet potato card at the top, because it
-  eats three ticked cupboard things to the older card's two). Two more pin the
-  stand-in rules: `radishes` alone promises nothing and browses
-  `Radish salad with parmesan and basil` first (with `exactGarden=[]` on the tray
-  of radishes-for-potatoes, and that tray out of `matches`), and adding
-  `potatoes` anchors it back into the promise list with one onion missing.
+  eats three ticked cupboard things to the older card's two) — checked within
+  each tier, since "cook it now" still outranks a one-away card that uses the
+  crop. Two more pin the stand-in rules. A radish tick now promises two dishes —
+  `Roasted radishes` cookable and `Butter-stewed radishes` one ingredient away,
+  both `exactGarden=['radishes']` — and browses the sandwich before the salad,
+  keeps `exactGarden=[]` on the tray of radishes-for-potatoes and that tray out
+  of `matches`, and adding `potatoes` anchors the tray back into the promise list
+  with one onion missing.
 - Frontend: `npm run build` (tsc + vite + prerender). The pure helpers are
   checked by bundling `recipes.utils.ts` with
   `npx esbuild … --bundle --format=esm --platform=node`, then running an
   assertions script against the emitted JS — the app has no frontend test
   harness.
 - The page itself was exercised by mounting the real client bundle in jsdom
-  against the running API (`:4171`): 2 groups and 109 pantry chips render
-  (71 garden + 38 fridge & cupboard), ticking `cabbage` alone gives
-  `0 ready to cook · 2 one ingredient away — out of 182 recipes`
-  (`Buttered cabbage`, `Charred cabbage`), then a browse section
-  `12 of the 15 recipes that use your picks are further off than one ingredient`
+  against the running API (`:4171`): 2 groups and 94 pantry chips render
+  (56 garden + 38 fridge & cupboard), ticking `cabbage` alone gives
+  `0 ready to cook · 3 one ingredient away — out of 208 recipes`
+  (`Buttered cabbage`, `Yamitsuki cabbage`, `Charred cabbage`), then a browse
+  section
+  `12 of the 18 recipes that use your picks are further off than one ingredient`
   listing `Miracle cabbage stir-fry`, `Coleslaw`, `Chicken tacos`,
-  `Stuffed cabbage`, `Hot and sour soup`, `Gado-gado`, `Braised savoy cabbage`,
+  `Stuffed cabbage`, `Roasted cabbage with parmesan and peanuts`,
+  `Hot and sour soup`, `Gado-gado`, `Braised savoy cabbage`,
   `Russian cabbage borscht`, `Cabbage wedges with bacon and honey`,
-  `Chili crisp chicken`, `Ribollita` and `Watermelon som tam`; ticking
+  `Chili crisp chicken` and `Parmesan cabbage soup`; ticking
   `zucchini, tomatoes, kale, swiss-chard, cucumbers, tofu` gives
   `2 ready to cook · 5 one ingredient away` (`Kale chips` and `Crispy tofu` are
   literally single-ingredient) plus a browse section
-  `12 of the 99 recipes that use your picks are further off than one ingredient`
+  `12 of the 112 recipes that use your picks are further off than one ingredient`
   starting with `Ribollita` (three crops at once); a crop no recipe uses
-  (`anise-hyssop`) says `nothing in 182 recipes uses any of that yet` and renders
+  (`cantaloupes`) says `nothing in 208 recipes uses any of that yet` and renders
   no browse section;
   and `tick all 38` on the fridge takes `0 of 38` → `38 of 38`, `0 ticked` →
-  `38 ticked of 109`, flips the button to `untick all`, and the page answers
-  `12 ready to cook · 50 one ingredient away — out of 182 recipes` with twelve
-  `cook it now` cards (`Mac and cheese`, `Crepes`, `French toast`,
+  `38 ticked of 94`, flips the button to `untick all`, and the page answers
+  `12 ready to cook · 58 one ingredient away — out of 208 recipes` with the same
+  twelve `cook it now` cards (`Mac and cheese`, `Crepes`, `French toast`,
   `Whole lemon bars`, `Egg salad sandwich`, `Peanut butter & jelly`,
   `Grilled cheese`, `Crispy tofu`, `Onion soup`, `Turkey burgers`,
   `Quick-pickled red onions`, `Tofu scramble`);
@@ -337,10 +374,10 @@ appends `?have=` only when the list is non-empty.
   ids in pantry order with no duplicates, and searching `cheese` (three chips
   showing) still says `tick all 38` and really ticks 38 — the control answers for
   the section, not for the filter. The `cabbage` and six-crop lines above were
-  re-read from the API payload after the glut pass (182 recipes); the jsdom mount
-  itself was done at 148 and none of the single-tick counts moved — the glut pass
-  added no new `cook it now` card to the all-fridge answer, only more one-away
-  ones.
+  re-read from the API payload after the NYT pass (208 recipes); the jsdom mount
+  itself was done at 148. Neither import added a `cook it now` card to the
+  all-fridge answer — both only added one-away ones (the NYT pass took it from
+  50 to 57, and dropping the herb checkboxes from the pantry took it to 58).
 - The garden ordering was checked the same way, and over the wire: with the whole
   fridge and cupboard ticked plus `bok choy`, the promise list opens with
   `Grilled bok choy with soy butter` (`garden=['bok-choy']`, nothing missing) —
@@ -348,7 +385,9 @@ appends `?have=` only when the list is non-empty.
   `Mac and cheese` and the rest of the cupboard-only cards — while the browse list
   opens with `Baby bok choy with sweet potato and ginger`
   (`missing=[sweet-potatoes,ginger]`), then `Bok choy with garlic`
-  (`missing=[garlic,ginger]`), then `Provençal bok choy`
+  (`missing=[garlic,ginger]`), then the NYT pass's charred bok choy and white
+  beans (`missing=[garlic,ginger]`), then `Soy-braised tofu with bok choy`
+  (`missing=[bell-peppers,garlic,ginger]`), then `Provençal bok choy`
   (`missing=[tomatoes,garlic,thyme]`), and only then the cupboard-only cards
   (`Cold peanut noodles` first). The card renders `from the garden — Bok Choy`.
   Adding `garlic` and `ginger` moves the older card to the very top of the
@@ -359,15 +398,18 @@ appends `?have=` only when the list is non-empty.
   `Zucchini and tomato skillet` sits above `Baked stuffed tomatoes` because it
   eats two crops instead of one.
 - The stand-in ordering was checked the same way, against the same payload:
-  `?have=radishes` promises nothing (`none of the 44 recipes that use your picks
-is within one ingredient`) and the browse list opens `Radish salad with
-parmesan and basil`, `Radish raita`, `Radishes with herbed salt` — all three
-  with `exactGarden=['radishes']` — then `Sweet potato cakes` and `Roasted beet
-salad` with `exactGarden=[]`; `Roasted root vegetables` (radishes for carrots
-  _and_ potatoes, `missing=[onions]`) is no longer promised and sits below them.
-  `?have=potatoes,radishes` puts the tray back at the top of the promise list,
-  one onion away, with `garden=['potatoes']` and `exactGarden=['potatoes']` —
-  adding a food you actually have is what anchors it.
+  `?have=radishes` used to promise nothing at all; it now promises
+  `Roasted radishes` (`exactGarden=['radishes']`, nothing missing) and
+  `Butter-stewed radishes` (one stick of butter away, same crop), because the NYT
+  pass wrote two dishes that are radishes and not much else. The browse list then
+  opens with the radish sandwich, `Radish salad with parmesan and basil`,
+  `Radish raita` and `Radishes with herbed salt` — all with
+  `exactGarden=['radishes']` — then `Sweet potato cakes` and `Roasted beet salad`
+  with `exactGarden=[]`; `Roasted root vegetables` (radishes for carrots _and_
+  potatoes, `missing=[onions]`) is still not promised and sits below them.
+  `?have=potatoes,radishes` puts the tray back in the promise list, one onion
+  away, with `garden=['potatoes']` and `exactGarden=['potatoes']` — adding a food
+  you actually have is what anchors it.
 - The glut recipes were verified over the wire one crop at a time, the way the
   page will be used: whole fridge and cupboard ticked, plus one crop. `bok choy`
   cooks `Grilled bok choy with soy butter` outright and browses the other two;
@@ -377,5 +419,15 @@ salad` with `exactGarden=[]`; `Roasted root vegetables` (radishes for carrots
   both of its new cards. The rest land as `one away` because their second
   ingredient is a garden id too — garlic, dill, mint, basil, thyme — which is the
   model working rather than a gap: tick the herb row as well and they cross over.
-  With the whole pantry ticked, all 182 recipes are cookable (182/182), so
+  The NYT pass was checked the same way: with the kitchen ticked plus one crop,
+  seventeen of its twenty-six dishes are promised and nine browse, and the ones
+  that browse are short of a garden herb rather than of something
+  un-tickable — charred bok choy and white beans wants garlic and ginger,
+  `marinated green beans` wants garlic, basil and mint, and
+  `butternut squash pasta with bacon` wants chives and parsley. Four of them are
+  cookable on the kitchen plus their crop alone — `spinach gomaae`,
+  `cacio e pepe green beans`, `crustless zucchini and feta quiche` and
+  `cucumber and avocado salad` — which is the glut pass at its best: one crop, a
+  normal fridge, dinner.
+  With the whole pantry ticked, all 208 recipes are cookable (208/208), so
   nothing in the catalogue is unwritten.

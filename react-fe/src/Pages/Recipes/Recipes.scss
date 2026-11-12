@@ -242,7 +242,7 @@
   flex-wrap: wrap;
   gap: 0.25rem 0.3rem;
 
-  // 71 garden crops is taller than the results beside it, so the garden (and
+  // 56 garden crops is taller than the results beside it, so the garden (and
   // only the garden) scrolls inside the panel.
   .rc-group--garden & {
     max-height: 13rem;

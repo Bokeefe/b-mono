@@ -12,8 +12,10 @@ import type { Recipe } from './recipes.types';
  *    list, and "2 tbsp" in a chip crowds the one thing the card is saying.
  *
  * The garden group is the planting calendar, so a recipe may call for anything
- * on that list — including the herbs (dill, basil, mint) and the odd ones
- * (fava beans, salsify, tomatillos).
+ * on that list — the vegetables, and the herbs that earn a checkbox (dill,
+ * basil, mint). The herbs held out of the pantry (`GARDEN_EXCLUDED`: rosemary,
+ * tarragon, turmeric…) only season a dish, so they live in `seasonings` and are
+ * never matched.
  */
 export const RECIPES: Recipe[] = [
   {
@@ -453,8 +455,8 @@ export const RECIPES: Recipe[] = [
     minutes: 80,
     servings: '4 people',
     uses: ['chicken', 'potatoes', 'carrots', 'onions'],
-    optional: ['rosemary', 'thyme', 'garlic', 'lemon', 'parsnips', 'turnips'],
-    seasonings: ['black pepper', 'olive oil'],
+    optional: ['thyme', 'garlic', 'lemon', 'parsnips', 'turnips'],
+    seasonings: ['rosemary', 'black pepper', 'olive oil'],
     steps: [
       'Cut potatoes and carrots into similar-sized pieces and scatter them in a roasting tray with the onion wedges.',
       'Sit the chicken on top, rub it with oil and salt, and put lemon and herbs in the cavity if you have them.',
@@ -470,8 +472,8 @@ export const RECIPES: Recipe[] = [
     minutes: 40,
     servings: '3–4 people',
     uses: ['chicken', 'lemon', 'garlic'],
-    optional: ['rosemary', 'thyme', 'butter', 'parsley', 'broth'],
-    seasonings: ['black pepper', 'flour'],
+    optional: ['thyme', 'butter', 'parsley', 'broth'],
+    seasonings: ['rosemary', 'black pepper', 'flour'],
     steps: [
       'Dry the chicken well, salt it, and sear it skin-side down in a hot pan without moving it.',
       'Turn, add garlic and herbs, and finish in a 400°F oven or covered on the stovetop.',
@@ -751,8 +753,8 @@ export const RECIPES: Recipe[] = [
     minutes: 45,
     servings: '4 as a side',
     uses: ['carrots', 'potatoes', 'onions'],
-    optional: ['beets', 'parsnips', 'turnips', 'kohlrabi', 'rosemary', 'thyme'],
-    seasonings: ['olive oil', 'black pepper'],
+    optional: ['beets', 'parsnips', 'turnips', 'kohlrabi', 'thyme'],
+    seasonings: ['rosemary', 'olive oil', 'black pepper'],
     steps: [
       'Cut everything into 1-inch pieces — beets separately, or they dye the rest.',
       'Toss with oil, salt and herbs and spread out in a single layer.',
@@ -1422,7 +1424,8 @@ export const RECIPES: Recipe[] = [
     minutes: 15,
     servings: '2',
     uses: ['tofu', 'onions'],
-    optional: ['bell-peppers', 'spinach', 'turmeric-root', 'cheese'],
+    optional: ['bell-peppers', 'spinach', 'cheese'],
+    seasonings: ['turmeric'],
     steps: [
       'Soften the onion, then crumble the tofu in with your hands rather than cubing it.',
       'Cook until the water has gone and the edges start to catch.',
@@ -1703,16 +1706,8 @@ export const RECIPES: Recipe[] = [
     minutes: 10,
     servings: 'makes about a cup',
     uses: ['kale', 'garlic', 'lemon'],
-    optional: [
-      'parmesan',
-      'chives',
-      'tarragon',
-      'parsley',
-      'onions',
-      'pasta',
-      'bread',
-    ],
-    seasonings: ['anchovy', 'olive oil', 'black pepper'],
+    optional: ['parmesan', 'chives', 'parsley', 'onions', 'pasta', 'bread'],
+    seasonings: ['tarragon', 'anchovy', 'olive oil', 'black pepper'],
     steps: [
       'Blitz the kale, the garlic and the lemon juice with whatever soft herbs you have — chives, tarragon, parsley — until it is a rough paste.',
       'Keep the machine running and pour the oil in slowly; stop before it turns to puree.',
@@ -1730,9 +1725,9 @@ export const RECIPES: Recipe[] = [
     tags: ['side', 'snack'],
     minutes: 90,
     servings: '4 as a side',
-    uses: ['chickpeas', 'garlic', 'rosemary', 'onions', 'lemon'],
+    uses: ['chickpeas', 'garlic', 'onions', 'lemon'],
     optional: ['honey'],
-    seasonings: ['olive oil', 'black pepper'],
+    seasonings: ['rosemary', 'olive oil', 'black pepper'],
     steps: [
       'Drain two tins of chickpeas into a heavy baking dish, cut the top off a head of garlic and bury it in.',
       'Rub sliced onions with oil and a spoon of honey — grape syrup is the original, honey is what is in the cupboard — and add them with the rosemary.',
@@ -1848,15 +1843,9 @@ export const RECIPES: Recipe[] = [
     tags: ['dinner', 'lunch'],
     minutes: 35,
     servings: '4 people',
-    uses: [
-      'cauliflower',
-      'onions',
-      'milk',
-      'turmeric-root',
-      'cilantro-coriander',
-    ],
+    uses: ['cauliflower', 'onions', 'milk', 'cilantro-coriander'],
     optional: ['bread', 'lemon'],
-    seasonings: ['curry powder', 'cumin', 'cinnamon', 'olive oil'],
+    seasonings: ['turmeric', 'curry powder', 'cumin', 'cinnamon', 'olive oil'],
     steps: [
       'Cook the onion slowly in oil until it is properly golden — that sweetness is the body of the soup.',
       'Add the cauliflower, milk, turmeric, curry powder, cumin and a pinch of cinnamon, plus water to cover.',
@@ -2164,8 +2153,8 @@ export const RECIPES: Recipe[] = [
       'bread',
       'vinegar',
     ],
-    optional: ['jalapeno-peppers', 'basil', 'parsley', 'tarragon'],
-    seasonings: ['olive oil', 'cumin', 'black pepper'],
+    optional: ['jalapeno-peppers', 'basil', 'parsley'],
+    seasonings: ['tarragon', 'olive oil', 'cumin', 'black pepper'],
     steps: [
       'Tear half a stale roll, or a slice of bread, and soak it in water for a minute, then squeeze it out. The bread is what makes this soup and not salad.',
       'Blend tomatoes, cucumber, pepper, onion, garlic, the bread and a good glug of oil until smooth, then add vinegar and salt and blend again.',
@@ -2701,9 +2690,9 @@ export const RECIPES: Recipe[] = [
     tags: ['side', 'dinner'],
     minutes: 50,
     servings: '6-8 people',
-    uses: ['potatoes', 'milk', 'butter', 'garlic', 'rosemary'],
+    uses: ['potatoes', 'milk', 'butter', 'garlic'],
     optional: ['parmesan', 'chives', 'thyme'],
-    seasonings: ['black pepper', 'salt'],
+    seasonings: ['rosemary', 'black pepper', 'salt'],
     steps: [
       'Boil the potatoes whole and only just covered in salted water, fifteen to twenty minutes after they come back up, until a knife slides in without resistance. Drain and let the steam off them.',
       'While they boil, heat the milk with a halved head of garlic and a few rosemary sprigs and keep it under a simmer so it takes the flavour; fish the aromatics out.',
@@ -4018,17 +4007,9 @@ export const RECIPES: Recipe[] = [
     tags: ['snack', 'side'],
     minutes: 15,
     servings: '8 as a snack',
-    uses: [
-      'radishes',
-      'garlic',
-      'chives',
-      'parsley',
-      'tarragon',
-      'oregano',
-      'lemon',
-    ],
+    uses: ['radishes', 'garlic', 'chives', 'parsley', 'oregano', 'lemon'],
     optional: ['butter', 'bread', 'dill'],
-    seasonings: ['sea salt', 'peppercorns', 'olive oil'],
+    seasonings: ['tarragon', 'sea salt', 'peppercorns', 'olive oil'],
     steps: [
       'Chop the herbs finely and rub them into coarse salt with the garlic and lemon zest. Do it by hand or in a mortar — a machine turns it into paste.',
       'Spread the salt on a plate to dry for ten minutes while you trim and halve the radishes, cut side down for the big ones.',
@@ -4055,6 +4036,691 @@ export const RECIPES: Recipe[] = [
       'Stir them into the mayonnaise with finely chopped onion, mint, a minced green chile and a good squeeze of lemon.',
       'Taste it: it should be sharper and saltier than you think, because it is going next to something rich.',
       'Oil and a few extra gratings of radish on top, and serve it cold.',
+    ],
+  },
+
+  // ------------------------------------------------- nyt cooking, by the glut
+  // A second source for the same nine crops: cooking.nytimes.com searched once
+  // per glut, the first page of results read, 142 dishes looked at, 26 written
+  // down. Same admission rule as the two sections above — the crop has to be
+  // the point of the dish, no new pantry ids, and anything the pantry cannot
+  // say is either swapped out loud (maple → honey, ricotta → feta, scallions →
+  // shallots, bacon → turkey bacon, walnuts → peanuts, pecorino → parmesan) or
+  // dropped and noted. Anchovy keeps its place as a seasoning, the way it does
+  // in the kale pesto. What was turned down was turned down for its main
+  // ingredient, not for a herb: the salmon, shrimp, sausage and kielbasa
+  // sheet-pans, the gochujang and miso glazes, the ramen-and-dumpling soups.
+  // Cucumbers gave two: the rest of that page is `smashed-cucumber-salad` with
+  // a different vinegar.
+
+  // bok choy — cooking.nytimes.com/search?q=bok+choy (16 results read, 3 here)
+  // cooking.nytimes.com/recipes/1025398-charred-bok-choy-and-cannellini-bean-salad
+  // nyt cooking — maple syrup becomes honey; sesame oil and sesame seeds are
+  // flavourings here, not a trip to the shop.
+  {
+    id: 'charred-bok-choy-white-beans',
+    title: 'Charred bok choy and white beans',
+    blurb:
+      'Stalks charred hard, leaves after them, then beans and a sharp dressing.',
+    tags: ['side', 'lunch', 'dinner'],
+    minutes: 25,
+    servings: '4',
+    uses: ['bok-choy', 'canned-beans', 'garlic', 'ginger', 'vinegar', 'honey'],
+    optional: ['cilantro-coriander', 'peanuts'],
+    seasonings: [
+      'sesame oil',
+      'sesame seeds',
+      'red-pepper flakes',
+      'olive oil',
+    ],
+    steps: [
+      'Whisk the grated ginger and garlic with the vinegar, honey, sesame oil and a good pinch of salt. Taste it — it should be sharper than you want it to be.',
+      'Cut the stalks off the bok choy and slice them an inch thick. Keep the leaves separate and tear them roughly.',
+      'Sear the stalks in a very hot pan, undisturbed, until the bottoms are properly charred, then toss them for a few minutes more and tip them into a bowl.',
+      'Char the leaves the same way until their water has cooked off, add them to the stalks with the drained beans, and pour the dressing over while everything is still warm.',
+      'Cilantro, sesame seeds and chile flakes on top, and eat it warm rather than cold.',
+    ],
+  },
+
+  // cooking.nytimes.com/recipes/1023301-soy-braised-tofu-with-bok-choy
+  // nyt cooking — the vegetarian stir-fry sauce becomes soy sauce, doubanjiang
+  // is chile oil, and the scallions are shallots. Rice is optional: the braise
+  // is the dish.
+  {
+    id: 'soy-braised-tofu-bok-choy',
+    title: 'Soy-braised tofu with bok choy',
+    blurb:
+      'Tofu fried first so it holds together, then braised with peppers and greens.',
+    tags: ['dinner'],
+    minutes: 20,
+    servings: '4',
+    uses: [
+      'tofu',
+      'bok-choy',
+      'bell-peppers',
+      'shallots',
+      'garlic',
+      'ginger',
+      'soy-sauce',
+      'sugar',
+    ],
+    optional: ['rice', 'pasta'],
+    seasonings: ['chile oil', 'cornstarch', 'neutral oil', 'black pepper'],
+    steps: [
+      'Slice the tofu into thick squares and fry them in a single layer until golden on both sides. Do not crowd the pan — this is what keeps them from breaking up later.',
+      'Stir the soy sauce, a splash of water, the cornstarch and the sugar into a smooth slurry. It looks far too little sauce; it is not.',
+      'In the same pan, sizzle the chile oil with the garlic, ginger and white parts of the shallots, then add the pepper and cook it two minutes so it softens but keeps its snap.',
+      'Pour in the slurry, let it bubble, then return the tofu with the bok choy halved through the stem. Cover for a minute or two, until the greens wilt and the sauce coats everything.',
+      'Scatter the green shallot tops over and serve it with rice or noodles if you are hungry.',
+    ],
+  },
+
+  // cooking.nytimes.com/recipes/1025700-ginger-scallion-tofu-and-greens
+  // nyt cooking — scallions become shallots (the onion family covers it) and
+  // the sesame oil stays where it belongs, on the list of flavourings.
+  {
+    id: 'ginger-scallion-tofu-greens',
+    title: 'Ginger-scallion tofu with greens',
+    blurb:
+      'Cold tofu under oil poured hot over ginger and scallions. Almost no cooking.',
+    tags: ['dinner', 'lunch'],
+    minutes: 20,
+    servings: '4',
+    uses: ['tofu', 'bok-choy', 'ginger', 'shallots', 'soy-sauce', 'vinegar'],
+    optional: ['rice'],
+    seasonings: ['sesame oil', 'sesame seeds', 'neutral oil', 'salt'],
+    steps: [
+      'Blanch the bok choy in salted water for two minutes, until the stems give and the leaves are bright, then run it under cold water and drain it well.',
+      'Put the soy sauce, vinegar and sesame oil in a heatproof bowl with the chopped green tops of the shallots.',
+      'Heat the neutral oil with the ginger and the white parts of the shallots until they sizzle and smell like a restaurant, then pour it over the bowl — carefully, it spits.',
+      'Drain the tofu, tip it onto a plate, cut it into rough cubes and salt it. Pile the greens around it and spoon the oil over everything.',
+      'Sesame seeds on top, and rice on the side if this is dinner rather than a first course.',
+    ],
+  },
+
+  // tomatoes — cooking.nytimes.com/search?q=tomatoes (16 results read, 3 here)
+  // cooking.nytimes.com/recipes/1024469-tomato-cheddar-toasts
+  // nyt cooking — no swap. Four ingredients and a toaster, and the trick (the
+  // cheese goes into the mayonnaise) is the whole recipe.
+  {
+    id: 'tomato-cheddar-toasts',
+    title: 'Tomato cheddar toasts',
+    blurb:
+      'Cheddar stirred into mayonnaise, spread on hot toast, tomatoes on top.',
+    tags: ['lunch', 'snack'],
+    minutes: 10,
+    servings: '4 toasts',
+    uses: ['tomatoes', 'mayonnaise', 'cheddar', 'bread'],
+    seasonings: ['salt', 'black pepper'],
+    steps: [
+      'Slice the tomatoes and lay them on a plate with salt on them, so they give up their juice before they meet the toast.',
+      'Grate the cheddar finely and stir it into the mayonnaise with a pinch of salt. It should look like a thick, sharp cream.',
+      'Toast the bread, and spread the cheddar mayonnaise on while it is still hot enough to melt it.',
+      'Tomatoes on top, more salt and pepper than you think, and eat it standing up.',
+    ],
+  },
+
+  // cooking.nytimes.com/recipes/1020926-roasted-tomato-and-white-bean-stew
+  // nyt cooking — no swap; the greens it suggests at the end are optional and
+  // listed as such.
+  {
+    id: 'roasted-tomato-white-bean-stew',
+    title: 'Roasted tomato and white bean stew',
+    blurb:
+      'Cherry tomatoes roasted to jam, then simmered with white beans and broth.',
+    tags: ['dinner', 'lunch'],
+    minutes: 30,
+    servings: '4 to 6',
+    uses: [
+      'tomatoes',
+      'canned-beans',
+      'onions',
+      'garlic',
+      'broth',
+      'lemon',
+      'parsley',
+      'thyme',
+    ],
+    optional: ['bread', 'kale', 'swiss-chard'],
+    seasonings: ['red-pepper flakes', 'olive oil', 'flaky salt'],
+    steps: [
+      'Toss the tomatoes with oil, thyme and a lot of salt and roast them hot — 425°F — until they collapse and the edges go golden, twenty minutes or so.',
+      'Meanwhile soften the onion in a deep pan with the garlic and chile flakes, then add the beans and broth and bring it to a simmer.',
+      'Crush a spoonful of the beans against the side of the pan so the broth thickens by itself. More crushing, thicker stew.',
+      'Tip the roasted tomatoes in with everything that came off them, simmer five minutes, and taste for salt.',
+      'Chop the parsley with the lemon zest and put it on top, with oil and toasted bread alongside.',
+    ],
+  },
+
+  // cooking.nytimes.com/recipes/1027093-tomato-basil-chicken-breasts
+  // nyt cooking — the capers are dropped: they are the one thing on the page
+  // the pantry cannot say, and the vinegar already does the sharpening.
+  {
+    id: 'chicken-tomato-basil',
+    title: 'Chicken with tomato and basil',
+    blurb:
+      'Floured chicken cutlets, then a pan sauce of tomato, shallot and butter.',
+    tags: ['dinner'],
+    minutes: 30,
+    servings: '2',
+    uses: [
+      'chicken',
+      'tomatoes',
+      'shallots',
+      'butter',
+      'flour',
+      'basil',
+      'vinegar',
+    ],
+    seasonings: ['olive oil', 'black pepper', 'salt'],
+    steps: [
+      'Halve the breasts horizontally so they are thin, salt them, and dust them with flour — shake off the excess or the pan goes gluey.',
+      'Fry them in butter and oil, undisturbed, for four minutes a side. Move them to plates and keep whatever is left in the pan.',
+      'Soften the shallots in that butter, add the tomatoes and a splash of water, and simmer until the sauce has reduced by half and the tomatoes have started to fall apart.',
+      'Off the heat, stir in the vinegar and the last of the butter, and taste for salt.',
+      'Spoon over the chicken and tear the basil on top at the last second. Bread or rice, for the sauce.',
+    ],
+  },
+
+  // cabbage — cooking.nytimes.com/search?q=cabbage (16 results read, 3 here)
+  // cooking.nytimes.com/recipes/1023053-roasted-cabbage-with-parmesan-walnuts-and-anchovies
+  // nyt cooking — the walnuts become peanuts, which is the nut the garden gives
+  // you; the anchovies stay, mashed into the paste, as a seasoning.
+  {
+    id: 'roasted-cabbage-parmesan-walnuts',
+    title: 'Roasted cabbage with parmesan and peanuts',
+    blurb: 'Wedges roasted with a parmesan paste stuffed between the leaves.',
+    tags: ['dinner', 'side'],
+    minutes: 45,
+    servings: '3 to 4',
+    uses: ['cabbage', 'parmesan', 'garlic', 'thyme', 'peanuts'],
+    optional: ['bread', 'pasta', 'rice'],
+    seasonings: ['anchovy', 'olive oil', 'black pepper', 'dill'],
+    steps: [
+      'Cut the cabbage into quarters through the core, then into wedges an inch and a half thick. Keep the core in — it is the only thing holding them together.',
+      'Mash the parmesan, anchovies, grated garlic, thyme and pepper into the oil until it is a loose paste, then work it in between the leaves of every wedge with your fingers.',
+      'Lay them flat side down on a tray, oil the tops, and roast at 450°F for twenty-five to thirty minutes, until the edges are brown and the middles give.',
+      'Scatter the chopped peanuts over and give it five minutes more, so they toast rather than sit there pale.',
+      'Dill and more parmesan at the table. This is a main course with bread, a side dish with a roast.',
+    ],
+  },
+
+  // cooking.nytimes.com/recipes/1024002-parmesan-cabbage-soup
+  // nyt cooking — no swap. The rinds are the point if you have them, and the
+  // dill or cilantro goes on at the end either way.
+  {
+    id: 'parmesan-cabbage-soup',
+    title: 'Parmesan cabbage soup',
+    blurb:
+      'Cabbage and rice in stock, thickened with parmesan rinds and lemon.',
+    tags: ['dinner', 'lunch'],
+    minutes: 55,
+    servings: '4 to 6',
+    uses: [
+      'cabbage',
+      'leeks',
+      'garlic',
+      'butter',
+      'rice',
+      'broth',
+      'parmesan',
+      'lemon',
+    ],
+    optional: ['dill', 'cilantro-coriander', 'thyme'],
+    seasonings: ['red-pepper flakes', 'black pepper'],
+    steps: [
+      'Soften the sliced leeks in butter until they are sweet rather than browned, then the garlic and chile flakes for a minute.',
+      'Add the chopped cabbage with salt and cook it ten minutes, stirring, until it has wilted and caught a little colour here and there.',
+      'Add the stock, rice and thyme — and the parmesan rinds if you keep them in the freezer — and simmer, partly covered, twenty-five minutes.',
+      'Fish out the thyme and the rinds, grate in the lemon zest, and stir in the grated parmesan and the dill.',
+      'Lemon juice at the end, more cheese on top, and bread if the soup is dinner.',
+    ],
+  },
+
+  // cooking.nytimes.com/recipes/1026314-yamitsuki-addictive-cabbage
+  // nyt cooking — no swap. Taiwanese or napa cabbage is what the source asks
+  // for; a green cabbage works if you salt it a little longer.
+  {
+    id: 'yamitsuki-cabbage',
+    title: 'Yamitsuki cabbage',
+    blurb: 'Salted and scrunched cabbage under a garlic and sesame dressing.',
+    tags: ['side', 'snack'],
+    minutes: 25,
+    servings: '4 to 6',
+    uses: ['cabbage', 'garlic'],
+    optional: ['rice'],
+    seasonings: ['sesame oil', 'sesame seeds', 'salt', 'black pepper'],
+    steps: [
+      'Tear the cabbage into rough squares by hand — the ragged edges take the dressing better than a knife does.',
+      'Salt it heavily, scrunch it with both hands until it starts to soften, and leave it ten minutes.',
+      'Rinse the salt off, drain it as dry as you can, and taste a leaf: it should be seasoned, not salty.',
+      'Grate the garlic to a paste, whisk in the sesame oil, salt and pepper, and toss the cabbage through it just before the table.',
+      'Sesame seeds over the top. It is best the day it is made — the garlic gets louder overnight.',
+    ],
+  },
+
+  // cucumbers — cooking.nytimes.com/search?q=cucumbers (16 results read, 2 here)
+  // cooking.nytimes.com/recipes/1022411-cucumber-avocado-salad
+  // nyt cooking — scallions become shallots; the lemon or lime is a lemon,
+  // which the pantry already treats as one ingredient.
+  {
+    id: 'cucumber-avocado-salad',
+    title: 'Cucumber and avocado salad',
+    blurb:
+      'Stirred hard enough that the avocado dresses the cucumber by itself.',
+    tags: ['side', 'lunch'],
+    minutes: 15,
+    servings: '4',
+    uses: ['cucumbers', 'avocado', 'lemon', 'shallots'],
+    seasonings: ['red-pepper flakes', 'salt', 'black pepper'],
+    steps: [
+      'Peel the cucumbers in stripes — some skin, some not — and cut them into rough chunks.',
+      'Salt them in a colander for ten minutes while you deal with everything else, then shake them dry.',
+      'Cube the avocado into a bowl, dress it with lemon and salt, then add the cucumber and the thinly sliced shallot.',
+      'Stir it hard, but only just: you want the avocado to smear and coat the cucumber, not disappear.',
+      'Taste, add more lemon and salt, and chile flakes if you like it hot.',
+    ],
+  },
+
+  // cooking.nytimes.com/recipes/1015023-cucumber-salad-with-soy-ginger-and-garlic
+  // nyt cooking — seasoned rice vinegar is plain vinegar plus sugar, so both are
+  // listed; the scallions are shallots.
+  {
+    id: 'cucumber-soy-ginger-salad',
+    title: 'Cucumber salad with soy and ginger',
+    blurb:
+      'Salted cucumber in soy, ginger and sesame. Ten minutes of waiting is the work.',
+    tags: ['side'],
+    minutes: 20,
+    servings: '4',
+    uses: [
+      'cucumbers',
+      'vinegar',
+      'soy-sauce',
+      'sugar',
+      'garlic',
+      'ginger',
+      'shallots',
+    ],
+    optional: ['cilantro-coriander'],
+    seasonings: ['sesame oil', 'cayenne', 'black pepper'],
+    steps: [
+      'Slice the cucumbers as thin as you can stand to, salt them in a colander, and leave them fifteen minutes so the dressing is not watered down.',
+      'Rinse them, dry them on a towel, and put them in a bowl.',
+      'Whisk the vinegar, soy, sugar, garlic, ginger and cayenne, then whisk the sesame oil in last so it emulsifies.',
+      'Toss with the sliced shallots and cilantro and chill it until you are ready — it improves for the first hour and then starts to soften.',
+    ],
+  },
+
+  // green beans — cooking.nytimes.com/search?q=green+beans (16 read, 3 here)
+  // cooking.nytimes.com/recipes/762811983-cacio-e-pepe-green-beans
+  // nyt cooking — pecorino becomes parmesan, which is the harder, saltier half
+  // of the same idea, and the cheese goes on off the heat so it cannot clump.
+  {
+    id: 'cacio-e-pepe-green-beans',
+    title: 'Cacio e pepe green beans',
+    blurb:
+      'Beans steamed in their own pan, then layered with cheese and black pepper.',
+    tags: ['side'],
+    minutes: 35,
+    servings: '8 to 10',
+    uses: ['beans', 'parmesan'],
+    seasonings: ['black pepper', 'olive oil', 'salt'],
+    steps: [
+      'Get a wide pan hot with olive oil and a lot of coarsely ground pepper, and turn the trimmed beans in it until they are glossy and smell of the pepper.',
+      'Add a big splash of water — a quarter cup or so — and clamp the lid on straight away. The steam is what cooks them through.',
+      'Four minutes, tossing once, until they are bright and just tender and the water has all but gone.',
+      'Off the heat, put half the beans on a warm plate, cover them with half the parmesan, then repeat. The heat from the beans melts the cheese; the pan would only make it stringy.',
+      'More pepper, and eat them warm rather than hot.',
+    ],
+  },
+
+  // cooking.nytimes.com/recipes/768249381-green-beans-with-orzo-lemon-and-feta
+  // nyt cooking — no swap; toasted orzo, lemon and feta are all in the pantry.
+  {
+    id: 'green-beans-orzo-lemon-feta',
+    title: 'Green beans with orzo, lemon and feta',
+    blurb: 'Beans braised in olive oil with toasted orzo, then lemon and feta.',
+    tags: ['dinner', 'lunch', 'side'],
+    minutes: 50,
+    servings: '4',
+    uses: [
+      'beans',
+      'orzo',
+      'onions',
+      'garlic',
+      'broth',
+      'lemon',
+      'oregano',
+      'parsley',
+      'feta',
+    ],
+    optional: ['peanuts'],
+    seasonings: ['olive oil', 'black pepper'],
+    steps: [
+      'Toast the dry orzo in the pan until it smells nutty and has gone the colour of pale caramel, then tip it onto a plate.',
+      'Soften the onion gently in a lot of oil — six tablespoons is not a typo, it is the sauce — then add the garlic for a minute.',
+      'Add the beans, salt and pepper, fry them three minutes, then pour in the stock, cover, and leave them alone for ten.',
+      'Stir the orzo back in and cook, covered, another fifteen to twenty minutes, until the beans are very soft and the orzo has taken the stock.',
+      'Let it sit five minutes, then stir in the lemon juice, oregano and parsley and layer it up with the feta.',
+    ],
+  },
+
+  // cooking.nytimes.com/recipes/1026937-marinated-green-beans
+  // nyt cooking — no swap. Italian, make-ahead, and better on the second day.
+  {
+    id: 'marinated-green-beans',
+    title: 'Marinated green beans',
+    blurb: 'Blanched two minutes, then left in garlic and vinegar until cold.',
+    tags: ['side'],
+    minutes: 150,
+    servings: '4',
+    uses: ['beans', 'vinegar', 'garlic', 'basil', 'mint'],
+    seasonings: ['olive oil', 'red-pepper flakes', 'salt', 'black pepper'],
+    steps: [
+      'Boil the beans in well-salted water for two minutes only — they should still squeak — then drain them and blot them dry.',
+      'Whisk the oil with the vinegar, grated garlic, half the basil and mint, salt and chile flakes.',
+      'Toss the beans in the marinade while they are still warm, so they drink it, then cover and refrigerate for at least two hours.',
+      'Serve them cold or at room temperature with the rest of the herbs torn over. They keep three days and improve for one.',
+    ],
+  },
+
+  // spinach — cooking.nytimes.com/search?q=spinach (16 results read, 3 here)
+  // cooking.nytimes.com/recipes/1021485-one-pan-orzo-with-spinach-and-feta
+  // nyt cooking — scallions become shallots; the peas and dill are optional, as
+  // the source has them.
+  {
+    id: 'one-pan-orzo-spinach-feta',
+    title: 'One-pan orzo with spinach and feta',
+    blurb:
+      'Spinach wilted into orzo with feta and lemon. One pan, nothing drained.',
+    tags: ['dinner', 'lunch'],
+    minutes: 30,
+    servings: '4',
+    uses: [
+      'orzo',
+      'spinach',
+      'shallots',
+      'garlic',
+      'butter',
+      'broth',
+      'lemon',
+      'feta',
+    ],
+    optional: ['peas', 'dill', 'parsley'],
+    seasonings: ['black pepper'],
+    steps: [
+      'Melt the butter in a wide pan and soften most of the sliced shallots with the garlic, keeping a few green tops back for the top.',
+      'Add the spinach in handfuls with salt, letting each one wilt before the next — eight cups sounds like a lot and is, for about two minutes.',
+      'Pour in the stock, add the orzo and the lemon zest, cover, and simmer ten to fourteen minutes until the orzo is nearly done and the liquid is nearly gone.',
+      'Stir the feta through with the peas and dill, put the lid back on for a minute, and take it off the heat.',
+      'More feta, the reserved shallot tops and a grind of pepper, straight from the pan.',
+    ],
+  },
+
+  // cooking.nytimes.com/recipes/1025296-spinach-gomaae
+  // nyt cooking — no swap: three pantry things and a bunch of spinach.
+  {
+    id: 'spinach-gomaae',
+    title: 'Spinach gomaae',
+    blurb: 'Ground sesame, soy and sugar over spinach wilted in a colander.',
+    tags: ['side', 'breakfast'],
+    minutes: 15,
+    servings: '4',
+    uses: ['spinach', 'soy-sauce', 'sugar'],
+    seasonings: ['sesame seeds', 'salt'],
+    steps: [
+      'Grind the toasted sesame seeds to a coarse powder — a mortar, a spice grinder, or a heavy pan on a board — and stir them with the soy and sugar into a thick dressing.',
+      'Wash the spinach, leave it wet in a colander in the sink, and pour a kettle of boiling water slowly over it. That is the whole of the cooking.',
+      'Squeeze it out in a clean towel, hard, then cut it into lengths and fold the dressing through.',
+      'Serve it at room temperature or cold, in a small bowl, with rice or as part of a bigger spread.',
+    ],
+  },
+
+  // cooking.nytimes.com/recipes/1012494-spinach-tofu-and-sesame-stir-fry
+  // nyt cooking — no swap. The pita in the source's note is bread, which is
+  // already in the pantry, so it is offered rather than required.
+  {
+    id: 'spinach-tofu-stir-fry',
+    title: 'Spinach and tofu stir-fry',
+    blurb:
+      'Tofu browned first, then a bag of spinach wilted in after it. Fifteen minutes.',
+    tags: ['dinner', 'lunch'],
+    minutes: 15,
+    servings: '3',
+    uses: ['spinach', 'tofu', 'garlic', 'ginger', 'soy-sauce'],
+    optional: ['rice', 'bread', 'pasta'],
+    seasonings: ['sesame oil', 'sesame seeds', 'chile flakes'],
+    steps: [
+      'Cut the tofu into small dice and fry it hard in a wide pan until it is coloured on several sides — small pieces, high heat, no stirring for the first minute.',
+      'Add the garlic, ginger and chile flakes and stir for a minute, then soy sauce to taste.',
+      'Tip in the spinach and turn it until it has just wilted — a minute, no more, or it gives up its water and goes grey.',
+      'Sesame seeds and sesame oil off the heat. Rice, noodles, or a pita split open, which is what the source suggests.',
+    ],
+  },
+
+  // zucchini — cooking.nytimes.com/search?q=zucchini (16 results read, 3 here)
+  // cooking.nytimes.com/recipes/9529-zucchini-with-shallots
+  // nyt cooking — no swap. Franey's, from 1983, and still the fastest good thing
+  // to do with a pile of small zucchini.
+  {
+    id: 'zucchini-shallots-crumbs',
+    title: 'Zucchini with shallots and crumbs',
+    blurb: 'Sliced thin, fried hot, then breadcrumbs and shallots at the end.',
+    tags: ['side'],
+    minutes: 15,
+    servings: '4',
+    uses: ['zucchini', 'shallots', 'bread', 'butter', 'parsley'],
+    seasonings: ['olive oil', 'salt', 'black pepper'],
+    steps: [
+      'Slice the zucchini an eighth of an inch thick and do not peel them; small ones need nothing else done to them.',
+      'Get a wide pan properly hot with oil, add the zucchini and keep it moving — five minutes, salt and pepper in the middle, and you want colour on it, not steam.',
+      'Add the breadcrumbs and butter and let the crumbs go brown and crunchy, then the shallots for one more minute.',
+      'Parsley over the top, off the heat, and straight to the table. It does not wait.',
+    ],
+  },
+
+  // cooking.nytimes.com/recipes/1027237-zucchini-butter-pasta
+  // nyt cooking — the walnuts are dropped rather than swapped: peanuts on pasta
+  // is a different dish, and the parmesan and lemon carry it.
+  {
+    id: 'zucchini-butter-pasta',
+    title: 'Zucchini butter pasta',
+    blurb:
+      'Grated zucchini cooked to a soft sauce, then pasta, lemon and basil.',
+    tags: ['dinner'],
+    minutes: 40,
+    servings: '4 to 6',
+    uses: [
+      'zucchini',
+      'pasta',
+      'garlic',
+      'butter',
+      'parmesan',
+      'lemon',
+      'basil',
+      'broth',
+    ],
+    optional: ['bread'],
+    seasonings: ['olive oil', 'black pepper', 'salt'],
+    steps: [
+      'Grate two pounds of zucchini coarsely — this is the recipe that was invented for the ones that got away from you.',
+      'Cook it with the garlic, salt and pepper in a wide pan for a minute, then add the stock, turn the heat down, and let it go fifteen to twenty minutes until the zucchini has collapsed into a chunky sauce.',
+      'Stir the butter in and watch it loosen; taste, because zucchini needs more salt than you expect.',
+      'Cook the pasta, keep a mug of the water, and add the pasta, parmesan and lemon juice to the pan, loosening with the water until it coats.',
+      'Basil torn over the top, more parmesan, and a drizzle of oil.',
+    ],
+  },
+
+  // cooking.nytimes.com/recipes/763407052-crustless-zucchini-and-feta-quiche
+  // nyt cooking — no swap; scallions become shallots and the aged cheddar is the
+  // cheddar in the fridge. The source page publishes no method, so the steps are
+  // the ones the ingredient list implies.
+  {
+    id: 'crustless-zucchini-feta-quiche',
+    title: 'Crustless zucchini and feta quiche',
+    blurb:
+      'Grated zucchini squeezed dry, set in a custard with feta and cheddar.',
+    tags: ['breakfast', 'lunch', 'dinner'],
+    minutes: 60,
+    servings: '4 to 6',
+    uses: ['zucchini', 'eggs', 'milk', 'flour', 'feta', 'cheddar', 'shallots'],
+    seasonings: ['olive oil', 'salt', 'black pepper'],
+    steps: [
+      'Grate the zucchini, salt it, leave it ten minutes, then squeeze it in a towel until it is as dry as you can get it. Wet zucchini is a soggy quiche.',
+      'Whisk the eggs with the milk, the flour and a good grind of pepper until there are no lumps left.',
+      'Stir in the zucchini, the crumbled feta, most of the cheddar and the sliced shallots.',
+      'Pour into an oiled dish, scatter the rest of the cheddar over, and bake at 375°F for thirty-five to forty minutes, until it is set with a wobble at the centre.',
+      'It is better warm than hot, and it is genuinely good cold the next day.',
+    ],
+  },
+
+  // squash — cooking.nytimes.com/search?q=squash (16 results read, 3 here)
+  // cooking.nytimes.com/recipes/12944-jean-georges-vongerichtens-squash-on-toast
+  // nyt cooking — crème fraîche and ricotta both become feta, which is what is
+  // in the fridge; cider vinegar and maple syrup are vinegar and honey.
+  {
+    id: 'squash-on-toast',
+    title: 'Squash on toast',
+    blurb: 'Roasted squash mashed with jammy onions, spooned onto fried bread.',
+    tags: ['lunch', 'snack', 'side'],
+    minutes: 60,
+    servings: '4 to 8',
+    uses: [
+      'winter-squash',
+      'onions',
+      'vinegar',
+      'honey',
+      'bread',
+      'feta',
+      'mint',
+    ],
+    seasonings: ['chile flakes', 'olive oil', 'coarse salt'],
+    steps: [
+      'Toss the peeled squash with oil, chile flakes and salt and roast it at 450°F, stirring every few minutes, until it is tender and patched with brown — fifteen minutes or a little more.',
+      'At the same time, cook the sliced onion slowly in oil until it is soft and darkening, at least fifteen minutes, then add the vinegar and honey and reduce until it is jam.',
+      'Mash the squash and onions together roughly with a fork and taste it. It should be sweet, sour and salty all at once.',
+      'Fry thick slices of bread in oil until golden on both sides, spread them with feta, and pile the squash on top.',
+      'Coarse salt and a lot of chopped mint. The mint is not optional in the source and it is not optional here.',
+    ],
+  },
+
+  // cooking.nytimes.com/recipes/1021510-butternut-squash-pasta-with-bacon-and-parmesan
+  // nyt cooking — bacon becomes turkey bacon; everything else is pantry.
+  {
+    id: 'butternut-pasta-bacon',
+    title: 'Butternut squash pasta with bacon',
+    blurb:
+      'Squash and bacon roasted together, then folded through pasta with parmesan.',
+    tags: ['dinner'],
+    minutes: 50,
+    servings: '4 to 6',
+    uses: [
+      'winter-squash',
+      'pasta',
+      'turkey-bacon',
+      'onions',
+      'parmesan',
+      'chives',
+      'parsley',
+    ],
+    seasonings: ['red-pepper flakes', 'olive oil', 'black pepper'],
+    steps: [
+      'Roast the cubed squash with oil, chile flakes, salt and pepper at 375°F for fifteen minutes, then push it to one side of the tray.',
+      'Add the diced onion, tossed in oil, and lay the bacon strips next to it. Back in for thirty minutes, stirring once, until the bacon is crisp and the squash is caramelising at the edges.',
+      'Cook the pasta while that finishes, and keep a cup of the water.',
+      'Chop the bacon. Tip the squash and onion into the pasta pot with the parmesan and half a cup of the water, and stir hard so the squash breaks down and coats everything.',
+      'Half the bacon through it, the rest on top with the chives, parsley and more parmesan.',
+    ],
+  },
+
+  // cooking.nytimes.com/recipes/1023687-roasted-honey-nut-squash-and-chickpeas-with-hot-honey
+  // nyt cooking — hot honey is honey with cayenne, so both are seasonings; the
+  // yogurt on the side becomes mayonnaise, which is the house rule for that.
+  {
+    id: 'roasted-squash-chickpeas-honey',
+    title: 'Roasted squash and chickpeas with hot honey',
+    blurb:
+      'Squash and chickpeas roasted hard, then honey, chile and a lot of herbs.',
+    tags: ['dinner'],
+    minutes: 60,
+    servings: '4',
+    uses: ['winter-squash', 'chickpeas', 'onions', 'honey', 'thyme'],
+    optional: ['cilantro-coriander', 'dill', 'mayonnaise'],
+    seasonings: ['garam masala', 'cayenne', 'red-pepper flakes', 'olive oil'],
+    steps: [
+      'Dry the chickpeas properly on a towel — wet chickpeas steam and never crisp — and get two trays into a 425°F oven, one lined with parchment and one with nothing.',
+      'Toss the squash with the spice, salt, thyme, chile flakes and oil, spread it out on the parchment, and put the chickpeas on the bare tray.',
+      'Roast both until the squash is tender and the chickpeas are crisp and rattling, twenty-five to thirty minutes, shaking the trays halfway.',
+      'Toss the hot squash and chickpeas with the sliced onion, a splash of vinegar and enough honey to make it sticky, plus cayenne if your honey is not hot.',
+      'Herbs over the top, and mayonnaise or yogurt on the side if you want something cold against it.',
+    ],
+  },
+
+  // radishes — cooking.nytimes.com/search?q=radishes (16 results read, 3 here)
+  // cooking.nytimes.com/recipes/1017310-butter-stewed-radishes
+  // nyt cooking — no swap. Three ingredients and ten minutes, and the thing to
+  // do with a bunch that has gone woody in the ground.
+  {
+    id: 'butter-stewed-radishes',
+    title: 'Butter-stewed radishes',
+    blurb:
+      'Radishes simmered in butter and water until they turn pink and sweet.',
+    tags: ['side'],
+    minutes: 30,
+    servings: '6',
+    uses: ['radishes', 'butter'],
+    optional: ['dill', 'parsley'],
+    seasonings: ['salt', 'black pepper'],
+    steps: [
+      'Trim the roots and leave a quarter inch of stem on the tops, then halve the radishes from top to bottom.',
+      'Wash them properly — garden radishes come with grit in the leaf bases — and put them in a wide pan with salt, pepper, the butter and a cup of water.',
+      'Bring it to a boil, cover, and simmer briskly until a knife goes in without resistance, about five minutes. No longer: they go to mush.',
+      'Take the lid off, boil the water away until only butter is left, and spoon them out with their juices.',
+      'Dill or parsley over the top, and a lot of it.',
+    ],
+  },
+
+  // cooking.nytimes.com/recipes/1017323-radish-sandwiches-with-butter-and-salt
+  // nyt cooking — no swap; the herbs are optional because the sandwich is
+  // complete without them.
+  {
+    id: 'radish-sandwiches',
+    title: 'Radish sandwiches with butter and salt',
+    blurb: 'A baguette, a lot of butter, a lot of radish, flaky salt.',
+    tags: ['lunch', 'snack'],
+    minutes: 10,
+    servings: '4',
+    uses: ['radishes', 'bread', 'butter', 'arugula'],
+    optional: ['chives'],
+    seasonings: ['tarragon', 'flaky salt'],
+    steps: [
+      'Soften the butter properly — leave it out, or grate it — because cold butter tears the bread.',
+      'Slice the radishes as thin as you can; a mandoline earns its keep here and a sharp knife is fine.',
+      'Butter both halves of the bread generously, salt the butter, then layer the radishes over the bottom.',
+      'Arugula and a few chopped herbs on top, press the lid down hard, and cut it on the diagonal.',
+      'Wrap it and eat it an hour later on a bench somewhere, which is what it is for.',
+    ],
+  },
+
+  // cooking.nytimes.com/recipes/1024012-roasted-radishes
+  // nyt cooking — no swap, and the greens are the best part: leave them on.
+  {
+    id: 'roasted-radishes',
+    title: 'Roasted radishes',
+    blurb:
+      'Radishes roasted cut-side down until juicy, greens crisp beside them.',
+    tags: ['side'],
+    minutes: 30,
+    servings: '4',
+    uses: ['radishes'],
+    optional: ['honey', 'lemon', 'garlic'],
+    seasonings: ['olive oil', 'salt', 'black pepper'],
+    steps: [
+      'Halve the radishes from stem to tail and leave the greens on if they are in decent shape — they crisp like kale in the oven.',
+      'Toss everything with oil, salt and pepper, and put the radishes cut side down on the tray. Crowd the greens; they shrink.',
+      'Roast at 400°F for fifteen to twenty minutes, until the cut faces are golden and a knife slides in.',
+      'Honey if you want them sweet, lemon or grated garlic if you want them sharp. Both is allowed.',
     ],
   },
 ];

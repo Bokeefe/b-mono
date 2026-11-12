@@ -3,6 +3,130 @@
 > Current work focus, recent changes, next steps. Update this file at the end of
 > every meaningful session.
 
+## Session snapshot — 2026-11-07 (o) — recipes: the herbs come off the tickable garden
+
+- **Ask:** remove the 15 herb/oddity crops from the _From the garden_ checkboxes —
+  they only season a dish, never decide it, so a cook should never be asked to
+  tick `rosemary` before the page will promise roast potatoes.
+- **One list, not scattered deletions.** `GARDEN_EXCLUDED` in
+  `recipes.ingredients.ts` is now the single source of truth, with a reason per
+  slug: twelve herbs (`anise-hyssop`, `borage`, `chervil`, `lavender`,
+  `lemon-balm`, `lemon-verbena`, `lovage-plants`, `marjoram`, `rosemary`,
+  `salad-burnet`, `savory`, `tarragon`), the spice that is bought ground
+  (`turmeric-root`), and the three crops nobody plants for dinner (`salsify`,
+  `watercress` — arugula already covers it) — plus the four non-food rows
+  (`cannabis`, `marigolds`, `tobacco`, `comfrey-plant`) that were already held
+  back. The `garden` group still derives from `co-englewood.json`; the exclusion
+  list is subtracted on the way out, so a renamed crop in the dataset can never
+  resurrect a held-back row.
+- **The herbs did not disappear from the recipes.** Every mention moved from
+  `uses`/`optional` (matched) to `seasonings` (display-only, never scored) across
+  ~11 recipes — tarragon chicken, tarragon potato salad, lemon-garlic chicken,
+  roast chicken, root vegetable roast, curried cauliflower soup (turmeric),
+  baked rosemary chickpeas, mashed potatoes, radishes with herbed salt and the
+  rest. `watercress` also left the `salad-greens` family and
+  `OTHER_INGREDIENT_ALIASES`, `lovage-plants`→`lovage` and
+  `turmeric-root`→`turmeric` are the dataset slugs that had to be named.
+- **Measured after the trim** (build-time harness, 208 recipes): pantry **94**
+  ids = **56** garden crops + **38** fridge & cupboard; kitchen-only **12 ready
+  / 58 one away** (was 57 — a recipe whose last missing item was a herb now
+  lands inside the one-away gate); `?have=cabbage` unchanged at **0 / 3** with 12
+  browse of 18; the six-crop check unchanged at **2 / 5** with `using=112`;
+  whole pantry still **208/208**. Four garden crops now use nothing:
+  `cantaloupes`, `honeydew-melons`, `mustard-greens`, `chamomile` — the empty
+  state's example (`anise-hyssop`) had to move to `cantaloupes`.
+- **Checks:** recipes Jest **33/33**, `tsc --noEmit` clean, ESLint clean on
+  `src/recipes`, prettier `--check` clean on `src/recipes/*.ts`. The three
+  `app.controller`/`faker.*` suites fail to load on this machine's Node
+  **v24.4.0** (`Must use import to load ES Module: @nestjs/testing`) — the
+  documented jest-30/Node-24.9+ `require(esm)` prerequisite, not this change
+  (84 tests still run in the five suites that load).
+- **Docs:** Recipes README (both sections' counts, the garden-derivation
+  paragraph now names the held-back rows and says herbs ride the `seasonings`
+  line, the `n ticked of 94` / `12 ready · 58 one away` walk-throughs, the
+  50 → 57 → 58 aside), `Recipes.scss` + `recipes.utils.ts` comments at 56,
+  `progress.md` counts, this snapshot.
+- **Not done:** no commit; UI not re-read in a browser (payload verified
+  directly). The classification question — is `watercress` a herb or a salad
+  green? — is answered as "a garnish you buy, not a crop you plant for dinner",
+  recorded in its `GARDEN_EXCLUDED` reason.
+
+## Session snapshot — 2026-10-31 (n) — recipes: 26 from cooking.nytimes.com, 182 → 208
+
+- **Ask:** "can you add recipes targeting our glut crops here:
+  https://cooking.nytimes.com/?" — the same nine crops as the Bon Appétit glut
+  pass (bok choy, tomatoes, cabbage, cucumbers, green beans, spinach, zucchini,
+  squash, radishes), from a second site, so the browse list is not one magazine's
+  taste.
+- **The harvest worked because the pages are Next.js + JSON-LD.** `curl` needs
+  `--compressed` (the first 100 KB of "empty" page was a gzip body), and then
+  every recipe page carries `@type: Recipe` with ingredients, yield, time and
+  method. Nine search pages (`?q=<crop>`) expose an ordered `pageProps.results`
+  list in `__NEXT_DATA__`, so the site's own relevance order decided which 16
+  pages per crop got read — **142 recipe pages**, 26 written. Scratch harness
+  `/tmp/nyt-harvest.mjs` → `/tmp/nyt-picked.mjs` → `/tmp/nyt-measure.mjs`.
+- **Admission rule unchanged**, and it is what filtered the other 116: crop has
+  to be the point of the dish, no new pantry ids, and anything the pantry cannot
+  say is swapped out loud or dropped and noted — maple → honey, ricotta and
+  crème fraîche → feta, scallions → shallots, bacon → turkey bacon, walnuts →
+  peanuts, pecorino → parmesan, capers dropped from the chicken, walnuts dropped
+  from the zucchini pasta. Anchovy stays a `seasonings` entry (it is one in the
+  kale pesto). Turned down on the main ingredient: salmon, shrimp, kielbasa,
+  sausage, gochujang and miso glazes, ramen-and-dumpling soups.
+- **What landed**, at the end of the catalogue under
+  `// nyt cooking, by the glut`, three per crop (cucumbers two — that page
+  repeats `smashed-cucumber-salad` under a different vinegar): charred bok choy
+  and white beans, soy-braised tofu with bok choy, ginger-scallion tofu with
+  greens; tomato cheddar toasts, roasted tomato and white bean stew, chicken with
+  tomato and basil; roasted cabbage with parmesan and peanuts, parmesan cabbage
+  soup, yamitsuki cabbage; cucumber and avocado salad, cucumber salad with soy and
+  ginger; cacio e pepe green beans, green beans with orzo, lemon and feta,
+  marinated green beans; one-pan orzo with spinach and feta, spinach gomaae,
+  spinach and tofu stir-fry; zucchini with shallots and crumbs, zucchini butter
+  pasta, crustless zucchini and feta quiche; squash on toast, butternut squash
+  pasta with bacon, roasted squash and chickpeas with hot honey; butter-stewed
+  radishes, radish sandwiches with butter and salt, roasted radishes.
+- **The interesting consequence: radishes now promise.** `?have=radishes` was
+  0 promised / radish salads browsing; with `roasted-radishes` (radishes only)
+  and `butter-stewed-radishes` (butter) in the catalogue it is **1 ready + 1 one
+  away**, and the browse list opens with the radish sandwiches. The tray of
+  radishes-for-carrots *and* potatoes stays out of `matches`, so the 2026-10-31
+  (m) rule holds — it was the catalogue that was short, not the gate.
+- **Two matcher tests had to be re-pinned, and both for the same honest reason:**
+  `never lets a stand-in outrank your own crop` asserted `matches` was empty for a
+  radish tick (it now holds the two radish dishes, `exactGarden=['radishes']`,
+  with the tray still unreachable below both), and `lifts the garden to the top of
+  both lists` asserted garden-first across the *whole* promise list, which only
+  held while no one-away card used the crop; `ginger-scallion tofu with greens`
+  (bok choy + kitchen, short only of ginger) is exactly such a card, so the
+  assertion is now per tier — cookable, one-away, browse — because "cook it now"
+  still outranks a crop that wants one more thing.
+- **Numbers, measured over the wire after the rebuild** (`:4171`, 208 recipes):
+  kitchen-only **12 ready / 57 one away** (was 50; the same twelve `cook it now`
+  cards); `?have=cabbage` **0 / 3** (buttered, yamitsuki, charred) with 12 browse
+  of 18; six crops (zucchini, tomatoes, kale, swiss-chard, cucumbers, tofu)
+  **2 / 5**, `Ribollita` still first on the browse list; `?have=radishes` **1 / 1**
+  as above; whole pantry **208/208**; pantry still **109** ids, 8 families,
+  4 staples, `schemaVersion` still **5** (contents changed, shape did not).
+  Kitchen + one crop: 17 of the 26 new dishes are promised, 9 browse, and the
+  nine browse only for a garden herb (garlic, ginger, basil, mint, chives,
+  parsley, oregano, thyme) — the model working, not a gap.
+- **Checks:** prettier + ESLint clean on `src/recipes`, `tsc --noEmit`, recipes
+  Jest **33/33**, `nest build`, API restarted on `:4171`.
+- **Docs:** Recipes README (a "New York Times Cooking" bullet after the two Bon
+  Appétit ones, "four imported sections", the diagram at 208, the cabbage /
+  kitchen-only / radishes / bok-choy / radish-stand-in paragraphs re-measured,
+  a new paragraph for the per-crop NYT verification, and the matcher-spec
+  description), `progress.md` (feature row and payload summary at 208, test count
+  at 33, the stand-in decision row annotated with the numbers this import moved,
+  and a new "second glut import from a different site" row), this snapshot.
+- **Not done:** no commit (this change plus the previous session's 26-recipe work
+  are still uncommitted — see the outstanding question in (m)); the 320px read of
+  the new cards is still a human job, though the new blurbs are 57–78 characters
+  (mean 70) against a catalogue median of 69 and mean of 76, so nothing new is
+  long. Scratch harnesses live in `/tmp` (`nyt-harvest.mjs`, `nyt-picked.mjs`,
+  `nyt-measure.mjs`, `nyt-cases.mjs`, `nyt-blurbs.mjs`) and are outside the repo.
+
 ## Session snapshot — 2026-10-31 (m) — recipes: a stand-in never leads
 
 - **Ask:** with only `radishes` ticked the page opened on "Roasted root

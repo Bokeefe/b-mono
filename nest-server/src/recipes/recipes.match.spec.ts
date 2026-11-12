@@ -195,24 +195,42 @@ describe('recipes matching', () => {
 
   it('never lets a stand-in outrank your own crop — the radish case', () => {
     // Radishes can stand in for root vegetables, so "roasted root vegetables"
-    // (radishes for carrots *and* potatoes, plus onions) used to be the one
-    // promise card here, sitting above the radish salad.
+    // (radishes for carrots *and* potatoes, plus onions) must never come first
+    // when radishes are the only thing ticked — the radish dishes do.
     const ranked = rank(['radishes']);
     const { matches, featured } = selectRecipes(ranked, RECIPES.length);
 
-    expect(matches).toEqual([]);
-    expect(featured[0].recipe.id).toBe('radish-salad-rainbow');
-    expect(featured[0].exactGarden).toEqual(['radishes']);
+    // A radish dish you can actually cook leads, and the one that wants butter
+    // is still one ingredient away rather than a browse.
+    expect(matches.map((match) => match.recipe.id)).toEqual([
+      'roasted-radishes',
+      'butter-stewed-radishes',
+    ]);
+    for (const match of matches) {
+      expect(match.exactGarden).toEqual(['radishes']);
+    }
+    expect(matches[0].cookable).toBe(true);
+
+    // The salad is a browse card now rather than the only promise: it wants
+    // garlic, parmesan and basil as well.
+    const names = featured.map((match) => match.recipe.id);
+    expect(names.slice(0, 2)).toEqual([
+      'radish-sandwiches',
+      'radish-salad-rainbow',
+    ]);
 
     const tray = find(ranked, 'roasted-root-vegetables') as RecipeMatch;
-    // A garden crop either way; only the salad eats it as itself.
+    // A garden crop either way; only the radish dishes eat it as itself.
     expect(tray.garden).toEqual(['radishes']);
     expect(tray.exactGarden).toEqual([]);
     expect(isReachable(tray)).toBe(false);
     // Radishes for two vegetables and an onion missing is not "one away".
     expect(tray.required.filter((match) => !match.exact).length).toBe(3);
     expect(ranked.indexOf(tray)).toBeGreaterThan(
-      ranked.findIndex((match) => match.recipe.id === 'radish-salad-rainbow'),
+      ranked.findIndex((match) => match.recipe.id === 'roasted-radishes'),
+    );
+    expect(ranked.indexOf(tray)).toBeGreaterThan(
+      ranked.findIndex((match) => match.recipe.id === 'butter-stewed-radishes'),
     );
   });
 
@@ -230,7 +248,10 @@ describe('recipes matching', () => {
 
   it('lifts the garden to the top of both lists — the bok choy case', () => {
     // A full fridge and cupboard, then one crop: everything using that crop
-    // has to come before anything that cannot.
+    // has to come before anything that cannot — inside its own tier. "Cook it
+    // now" still outranks a crop that wants one more thing (a one-away dish
+    // like `ginger-scallion-tofu-greens`, short only of ginger, comes after the
+    // fifty-odd cookable cards and before the other bok choy browsing).
     const kitchen = ingredients
       .filter((ingredient) => ingredient.group === 'kitchen')
       .map((ingredient) => ingredient.id);
@@ -239,7 +260,12 @@ describe('recipes matching', () => {
       RECIPES.length,
     );
 
-    for (const list of [matches, featured]) {
+    const tiers = [
+      matches.filter((match) => match.cookable),
+      matches.filter((match) => !match.cookable),
+      featured,
+    ];
+    for (const list of tiers) {
       const firstPlain = list.findIndex((match) => match.garden.length === 0);
       if (firstPlain !== -1) {
         expect(

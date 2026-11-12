@@ -13,8 +13,10 @@ import type {
  * Two groups, deliberately:
  *  - `garden` is **not** written out here: it is read from the same
  *    `co-englewood.json` the planting calendar serves, so the two apps cannot
- *    drift apart and re-scraping the Almanac updates this list for free. Only
- *    the four crops nobody eats are held back (see `GARDEN_EXCLUDED`).
+ *    drift apart and re-scraping the Almanac updates this list for free. Rows
+ *    that are not a fact about dinner — the four crops nobody eats, and the
+ *    herbs that only ever season a dish — are held back (see
+ *    `GARDEN_EXCLUDED`).
  *  - `kitchen` is hand-authored: the author's grocery list, then the odds and
  *    ends that make more recipes work. It used to be two groups (`kitchen` and
  *    `extras`); they were merged because a stocked kitchen is one answer to one
@@ -41,15 +43,38 @@ export const INGREDIENT_GROUPS: IngredientGroup[] = [
 ];
 
 /**
- * Rows in the planting calendar that are growing, not cooking: the two local
- * additions (tobacco, cannabis), the ornamental marigold and comfrey, which is
- * fodder and medicine rather than food.
+ * Rows in the planting calendar that never earn a checkbox. Two kinds:
+ *
+ *  - growing, not cooking: the two local additions (tobacco, cannabis), the
+ *    ornamental marigold and comfrey, which is fodder and medicine;
+ *  - herbs and oddities that flavour a dish without deciding it. A sprig of
+ *    rosemary is never the reason you cook something, so it travels on the
+ *    recipe card's `seasonings` line rather than as a pantry fact you would
+ *    tick. Same for the two crops nobody here plants for dinner (salsify,
+ *    watercress) and turmeric, which you buy ground.
  */
 export const GARDEN_EXCLUDED: Record<string, string> = {
   cannabis: 'not an ingredient',
   tobacco: 'not an ingredient',
   marigolds: 'ornamental flower',
   'comfrey-plant': 'fodder and medicine, not food',
+  // Herbs — seasoning, not a crop you plan dinner around.
+  'anise-hyssop': 'herb, not a crop you plan dinner around',
+  borage: 'herb, not a crop you plan dinner around',
+  chervil: 'herb, not a crop you plan dinner around',
+  lavender: 'herb, not a crop you plan dinner around',
+  'lemon-balm': 'herb, not a crop you plan dinner around',
+  'lemon-verbena': 'herb, not a crop you plan dinner around',
+  'lovage-plants': 'herb, not a crop you plan dinner around',
+  marjoram: 'herb, not a crop you plan dinner around',
+  rosemary: 'herb, not a crop you plan dinner around',
+  'salad-burnet': 'herb, not a crop you plan dinner around',
+  savory: 'herb, not a crop you plan dinner around',
+  tarragon: 'herb, not a crop you plan dinner around',
+  // A spice you buy ground, and two crops nobody plants for dinner.
+  'turmeric-root': 'spice, bought ground rather than grown',
+  salsify: 'oddity, no recipe depends on it',
+  watercress: 'salad green, arugula already covers it',
 };
 
 /**
@@ -140,7 +165,7 @@ export const INGREDIENT_FAMILIES: IngredientFamily[] = [
   {
     id: 'salad-greens',
     label: 'salad greens',
-    members: ['lettuce', 'arugula', 'watercress', 'spinach'],
+    members: ['lettuce', 'arugula', 'spinach'],
   },
   { id: 'riced-grain', label: 'rice', members: ['rice', 'wild-rice'] },
   {
@@ -177,7 +202,6 @@ export const INGREDIENT_FAMILIES: IngredientFamily[] = [
 export const INGREDIENT_ALIASES: Record<string, string[]> = {
   // Garden ids are the planting calendar's slugs, which are not always what
   // the crop is called in a kitchen.
-  'anise-hyssop': ['anise', 'hyssop'],
   beans: ['green beans', 'string beans', 'snap beans'],
   'bell-peppers': ['capsicum', 'sweet peppers', 'peppers'],
   'bok-choy': ['pak choi', 'bok choi'],
@@ -189,17 +213,13 @@ export const INGREDIENT_ALIASES: Record<string, string[]> = {
   'fava-beans': ['broad beans'],
   'honeydew-melons': ['honeydew', 'melon'],
   'jalapeno-peppers': ['jalapeno', 'jalapeño', 'chile', 'chilli'],
-  'lovage-plants': ['lovage'],
   onions: ['onion', 'yellow onion', 'scallion', 'scallions', 'green onion'],
   peas: ['snap peas', 'snow peas', 'sugar snap peas'],
   potatoes: ['potato', 'spuds'],
   pumpkins: ['pumpkin'],
-  salsify: ['oyster plant'],
-  savory: ['summer savory'],
   'sweet-potatoes': ['sweet potato', 'yam'],
   'swiss-chard': ['chard'],
   tomatoes: ['tomato'],
-  'turmeric-root': ['turmeric'],
   watermelons: ['watermelon'],
   'winter-squash': ['butternut', 'butternut squash'],
   zucchini: ['courgette', 'courgettes', 'summer squash'],

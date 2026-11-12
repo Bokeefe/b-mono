@@ -29,7 +29,7 @@ export const RECIPES_SCHEMA_VERSION = 5;
  * the matching to `recipes.match.ts`, which is framework free and unit-tested on
  * its own.
  *
- * Nothing is cached per selection: the catalogue is 88 recipes and the ranking is
+ * Nothing is cached per selection: the catalogue is 208 recipes and the ranking is
  * a few thousand comparisons, so recomputing on every request keeps the service
  * free of invalidation bugs and the code readable.
  */

@@ -37,7 +37,7 @@ describe('recipes catalogue', () => {
       slugs.filter((slug) => !GARDEN_EXCLUDED[slug]).sort(),
     );
 
-    // The four exclusions are all in the data, so nothing is silently skipped.
+    // Every exclusion is a real row, so nothing is silently skipped.
     for (const slug of Object.keys(GARDEN_EXCLUDED)) {
       expect(slugs).toContain(slug);
     }
@@ -132,8 +132,8 @@ describe('recipes catalogue', () => {
     );
     const covered = garden.filter((ingredient) => used.has(ingredient.id));
 
-    // Herbs and oddities go unused on purpose (lovage, salad burnet, salsify…);
-    // the vegetables should not.
+    // Herbs are not tickable at all (they only ever season a dish) and a few
+    // oddities go unused on purpose; the vegetables should not.
     expect(covered.length / garden.length).toBeGreaterThanOrEqual(0.5);
   });
 

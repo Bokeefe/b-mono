@@ -97,7 +97,7 @@ export const filterIngredients = (
   );
 };
 
-/** `"4 of 71"` — how much of a group is ticked. */
+/** `"4 of 56"` — how much of a group is ticked. */
 export const groupProgress = (
   group: IngredientGroup,
   ingredients: Ingredient[],
