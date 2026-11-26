@@ -24,7 +24,7 @@ interface HomeLink {
 
 const links: HomeLink[] = [
   { route: "music", label: "music" },
-  { route: "slomo", label: "slomo\nworld" },
+  // { route: "slomo", label: "slomo\nworld" },
   { route: "lunch", label: "lunch\napp" },
   { route: "text-corpse", label: "text\ncorpse" },
   {
