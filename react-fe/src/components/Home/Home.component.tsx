@@ -32,9 +32,10 @@ const links: HomeLink[] = [
     label: "denver\nplanting\ncalendar",
     small: false,
   },
-  { route: "resume", label: "résumé" },
-  { route: "about", label: "about" },
   { route: "recipes", label: "garden recipe builder" },
+  // { route: "resume", label: "résumé" },
+
+  { route: "about", label: "about" },
 ];
 
 const Home = () => {
