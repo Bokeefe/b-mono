@@ -210,9 +210,30 @@ areas are automated deployment reliability and test coverage.
   (formerly sldl/slsk-batchdl) to download matches; `--dry-run` uses
   `--print jobs`, which works without credentials. SoulseekQt has no API and
   Soulseek allows one session per account (so quit the GUI or use a second
-  account). 19 unit tests. **Live download verified** (`--limit 2`): login →
+  account). 26 unit tests. **Live download verified** (`--limit 2`): login →
   search → `2 succeeded, 0 failed`, mp3s ffprobe-clean, files in
   `<output-dir>/sockseek-tracks/` with `_index.csv` for resume.
+- `tools/reddit-songs/` (added 2026-11-28) — `reddit_songs.py` collects **every
+  song link ever posted to a subreddit** and writes the same playlist JSON
+  `tools/spotify-playlist` exports, so `sync.py` downloads it unchanged
+  (`--sync --mp3-320` runs the hand-off itself). Posts come from the **Arctic
+  Shift archive API** (reddit's own `.json` is 403 without OAuth *and* caps any
+  listing at ~1000 posts), 100 per request, ascending by `created_utc` with an
+  `after = max(created_utc) - 1` overlap and de-dupe by post id; a `422
+  {"error":"Timeout. Maybe slow down a bit"}` is a rate-limit answer and is
+  retried with a 5 s+ backoff (page pause 1 s). Titles come from yt-dlp
+  `--skip-download --dump-json` (title + duration only, never audio, cached in
+  `out/yt-cache.json` so a long pass resumes; `--workers N` parallelises the
+  batches), and the reddit title wins: `Artist - Song` split on a spaced dash
+  (else `Artist: Song` / `Song by Artist`), else the video title, else an
+  `<Artist> - Topic` uploader, else an artist-less track. `album` is always
+  `""` — a reddit post has no album — and `quality_warnings` in `sync.py` learned
+  `source: "reddit"`: it skips the album complaint and warns about missing
+  lengths instead. Measured on r/RedScarePodMusic: **8,829 posts → 7,810 with a
+  youtube link → 7,284 unique videos → 7,120 tracks** (6,657 with an artist, 309
+  with no duration), ~25 min of enrichment at `--workers 4`. 66 stdlib unittest
+  cases, no network (fake `http` callable, fake yt-dlp `run`, one test feeds the
+  payload through `sync.build_rows`). `out/` is git-ignored.
 
 ## What's left / known issues
 
@@ -319,6 +340,8 @@ areas are automated deployment reliability and test coverage.
 | Oct 2026 | A harvest window can end on the **frost** (`harvest.until: 'firstFallFrost'`) instead of a day count | "Picked until the first fall frost" is what these two crops actually do, and the frost is re-dated per request like every other frost-based window — so the end follows the season rather than a 120-day offset that would land after it. A window that would run backwards collapses to one day instead of becoming `inverted` |
 | Oct 2026 | A **stand-in never leads**: `matches` promises a one-away dish only when at least one of its ingredients is exact, and both lists order by `exactGarden` (crops used as themselves) before closeness | Ticking only `radishes` put "roasted root vegetables" — radishes for carrots *and* potatoes, plus onions — at the top of the page, above the radish salad. The obvious fix ("no swaps in a one-away promise") was measured first and rejected: it cost a normal kitchen 17 of its 50 one-away cards and pushed some past the 12-card browse cap, i.e. off the page entirely. Anchoring fixes the reported case while leaving that pass's numbers unchanged (12/50 kitchen-only, 0/2 cabbage, 2/5 six crops, 182/182 whole pantry). The cooking.nytimes.com import has since moved three of those: kitchen-only is **12/57**, cabbage **0/3**, whole pantry **208/208**, and `?have=radishes` now promises two radish dishes instead of nothing — the rule was right, the catalogue was just short of dishes that are mostly radish |
 | Oct 2026 | A **second glut import from a different site** (cooking.nytimes.com) is the same pass, not a new design | Nine searches, one per glut crop, first page read: 142 recipe pages fetched and parsed from their `@type: Recipe` JSON-LD, 26 written. Nothing in the matcher, the pantry or the payload changed — `schemaVersion` stays **5** — which is the point: a new source is data, and the admission rule (crop is the main ingredient, no new pantry ids, swaps said out loud, drops noted) does the filtering. Two crops gave two dishes rather than three (the cucumber page repeats `smashed-cucumber-salad` under another vinegar), and the rest of the harvest was turned down for its main ingredient (salmon, shrimp, kielbasa, gochujang, ramen-and-dumpling soups) rather than for a herb. Anchovy stayed a seasoning, as it is in the kale pesto; walnuts became peanuts |
+| Nov 2026 | Song collection from a **subreddit** reads the Arctic Shift archive, and the post title is what names the track | reddit's own `r/<sub>/new.json` returns **403** without a registered app + token and even with one stops at ~1000 listing items, so a 8.8k-post subreddit is only readable through an archive (arctic-shift.photon-reddit.com), which serves 100 posts per request in `created_utc` order. Every link in a post's `url`, title or `selftext` is a candidate, but a human wrote the title to name the song, so `Artist - Song` is split from it first and yt-dlp (`--skip-download --dump-json`, never audio) is only asked for title/duration and used to fill gaps — a `youtube video #<id>` placeholder or a sentence-length title is dropped rather than turned into a fake track, and no album is ever invented, which is why `sync.quality_warnings` skips its album complaint for `source: "reddit"` and warns about missing lengths instead |
+
 
 ## How to keep this file honest
 

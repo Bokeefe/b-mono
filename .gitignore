@@ -41,6 +41,7 @@ data/
 __pycache__/
 *.pyc
 tools/spotify-playlist/out/
+tools/reddit-songs/out/
 
 # planting-calendar raw HTML cache (the scraped JSON lives in
 # nest-server/src/planting-calendar/data/ and is committed)

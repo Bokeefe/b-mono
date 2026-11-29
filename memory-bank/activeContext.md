@@ -3,7 +3,86 @@
 > Current work focus, recent changes, next steps. Update this file at the end of
 > every meaningful session.
 
-## Session snapshot — 2026-11-07 (o) — recipes: the herbs come off the tickable garden
+## Session snapshot — 2026-11-28 (p) — tools/reddit-songs: a subreddit becomes a playlist
+
+- **Ask:** new tool `tools/reddit-songs/` that collects **every song link ever
+  posted to r/RedScarePodMusic** and writes a `playlist.json` the existing
+  `tools/soulseek-dl/sync.py` can download. The tool collects links and titles
+  only — audio still comes from Soulseek.
+- **The source is an archive, because reddit's own endpoints cannot answer the
+  question.** `r/<sub>/new.json` is **403** without a registered app + token, and
+  even with one a listing stops at ~1000 items, while this subreddit has 8,829
+  posts. `arctic-shift.photon-reddit.com/api/posts/search` serves the full
+  history, 100 posts per request (its hard `limit` max), ascending by
+  `created_utc`, with `fields=` narrowing the payload to
+  `id,title,url,created_utc,selftext`. `author` and `num_comments` are refused
+  anonymously. The cursor is `max(created_utc) - 1` per page (so a tied second
+  is not skipped) and posts are de-duped by id.
+- **Found live, not in a doc:** halfway through the first real scan the archive
+  answered **`422 {"data":null,"error":"Timeout. Maybe slow down a bit"}`** after
+  page 10. That is a rate-limit answer wearing a validation status, so
+  `RETRY_STATUSES` now includes 422, `_http_json` retries it with a 5 s→30 s
+  backoff (after reading the body into the message), and `PAGE_PAUSE` went
+  0.2 s → **1 s**; the retried scan then walked all 89 pages. Two new tests pin
+  it: a 422 then success (asserts one sleep ≥ 5 s and two calls) and a 403 that
+  must not be retried.
+- **Titles: the reddit post wins.** `parse_title` splits on a spaced dash
+  (`-`, `–`, `—`) after stripping noise brackets (`(Official Video)`,
+  `[Official Audio]`, `(Remastered 2011)`, `(1978)`, `[HD]`, URLs) **and a bare
+  trailing quality tag** (`Windowlicker 1080p HD` → `Windowlicker`), so
+  `Joy Division - Love Will Tear Us Apart - 1980` keeps its song and loses the
+  year. A dashless title is tried as `Artist: Song` then `Song by Artist`
+  (`Jeff Buckley: Dido's Lament`, `NEPHICIDE by JOGGER`), guarded by
+  `looks_like_name` so `Stand by Me` and `Murder by Death` stay song titles.
+  When the title has no separator the video title fills in (recovering
+  `Type O Negative - All Hallows Eve` from a post called "cheesy halloween
+  music"), then an `<Artist> - Topic` uploader, then the post title as an
+  **artist only** (`The Be Good Tanyas` + video `Littlest Birds`). Anything else
+  stays artist-less rather than guessed. Dropped on purpose: yt-dlp's
+  `youtube video #<id>` placeholder (deleted/private video) unless the post title
+  named the song, and sentence-length titles. **No album is ever invented** —
+  a reddit post does not carry one, so `album` is `""`.
+- **yt-dlp is a metadata reader here.** `--skip-download --dump-json` in batches
+  of 50, `title` + `duration` only, never a file; results cache in
+  `out/yt-cache.json` so a long pass resumes, and a failed id caches as
+  unreadable instead of being retried forever. `--workers N` runs N batches in
+  a `ThreadPoolExecutor` under one lock on cache + progress (default 1, polite;
+  **4 measured 600 videos in 2 min**).
+- **`sync.py` learned one thing:** `quality_warnings` skips the "no album"
+  complaint for `source: "reddit"` and warns about tracks **missing lengths**
+  instead (which `--no-enrich` produces), because a reddit track legitimately has
+  no album but a missing length really does weaken the Sockseek match. 7 new
+  tests there.
+- **Measured on the real subreddit:** 8,829 posts → **7,810 with a youtube link
+  (88%)** → **7,284 unique videos** → 1,064 posts had no music link at all. The
+  enriched run finished: `out/playlist.json` holds **7,120 tracks**, 6,657 with
+  an artist, 6,811 with a duration (309 videos yt-dlp could not read) — ~25 min
+  with `--workers 4`. `--no-enrich` gives ~6,600 title-only tracks.
+- **Checks:** `python3 -m unittest discover -s tools/reddit-songs -p 'test_*.py'`
+  → **66 tests**, no network (fake `http` callable, fake yt-dlp `run`); one test
+  feeds the generated payload through `sync.build_rows`; soulseek-dl **26/26**.
+  End-to-end without a single mock: the real `out/playlist.json` (7,120 tracks)
+  read back through `sync.py --csv-only --mp3-320` as 7,120 CSV rows plus the
+  expected missing-length warning and no album noise.
+- **Docs:** `tools/reddit-songs/README.md` (pipeline diagram, why the archive,
+  flag table, the title-fallback rules, the payload, the measured numbers, the
+  caching), a line in `tools/soulseek-dl/README.md` saying any compatible JSON
+  works and showing the two-command hand-off (and its test count 19 → 26),
+  `.gitignore` covers `tools/reddit-songs/out/`, `progress.md` tooling bullet +
+  decision row, this snapshot.
+- **Done, verified:** the enriched scan finished (`out/playlist.json`, 7,120
+  tracks, ~25 min at `--workers 4`), both suites are green (66 + 26), the
+  hand-off was exercised against the real file, and the whole thing is committed
+  on `feature/new` ("add reddit-songs: every song posted to r/RedScarePodMusic
+  -> playlist.json").
+- **Known limits:** `--include-non-youtube` (bandcamp/soundcloud/spotify as
+  title-only jobs) is measured — **+352 tracks** (6,638 → 6,990 unenriched, 88%
+  named, mostly `*.bandcamp.com` + `open.spotify.com`) but it also pulls in a
+  few non-music links (letterboxd, news), so it stays off. Posts that write the
+  pair backwards (`Farewell Transmission - Songs Ohia`) are trusted as written —
+  the order is not second-guessed.
+
+
 
 - **Ask:** remove the 15 herb/oddity crops from the _From the garden_ checkboxes —
   they only season a dish, never decide it, so a cook should never be asked to

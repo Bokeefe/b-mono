@@ -275,6 +275,22 @@ class CommandTests(unittest.TestCase):
         warnings = sync.quality_warnings(payload)
         self.assertEqual(len(warnings), 2)
 
+    def test_reddit_export_needs_no_warning(self):
+        payload = {
+            "playlist": {"source": "reddit"},
+            "tracks": [{"song": "A", "duration_ms": 200000}],
+        }
+        self.assertEqual(sync.quality_warnings(payload), [])
+
+    def test_reddit_export_warns_about_missing_lengths(self):
+        payload = {
+            "playlist": {"source": "reddit"},
+            "tracks": [{"song": "A"}, {"song": "B", "duration": "3:12"}],
+        }
+        warnings = sync.quality_warnings(payload)
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("1/2 tracks have no length", warnings[0])
+
 
 class MainTests(unittest.TestCase):
     def setUp(self):

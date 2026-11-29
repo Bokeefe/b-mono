@@ -247,16 +247,27 @@ def soulseek_client_running() -> List[str]:
 
 def quality_warnings(payload: dict) -> List[str]:
     tracks = payload.get("tracks") or []
-    warnings: List[str] = []
-    missing_albums = sum(1 for t in tracks if not (t.get("album") or "").strip())
-    if missing_albums:
-        warnings.append(
-            "%d/%d tracks have no album, so search ranking is weaker - regenerate "
-            "the export with --source browser or API credentials"
-            % (missing_albums, len(tracks))
-        )
     source = (payload.get("playlist") or {}).get("source")
-    if source and source != "browser" and source != "web-api":
+    # "reddit" is tools/reddit-songs: post titles, no albums, optional durations
+    reddit = source == "reddit"
+    warnings: List[str] = []
+    if reddit:
+        missing_lengths = sum(1 for t in tracks if not track_length_seconds(t))
+        if missing_lengths:
+            warnings.append(
+                "%d/%d tracks have no length, so Sockseek cannot check the "
+                "duration - run reddit_songs.py with yt-dlp installed (the "
+                "default; --no-enrich skips it)" % (missing_lengths, len(tracks))
+            )
+    else:
+        missing_albums = sum(1 for t in tracks if not (t.get("album") or "").strip())
+        if missing_albums:
+            warnings.append(
+                "%d/%d tracks have no album, so search ranking is weaker - regenerate "
+                "the export with --source browser or API credentials"
+                % (missing_albums, len(tracks))
+            )
+    if source and source not in ("browser", "web-api", "reddit"):
         warnings.append("export source is %r (embed) - expect gaps" % source)
     return warnings
 

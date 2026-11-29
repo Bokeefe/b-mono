@@ -80,6 +80,15 @@ Flags: `--playlist` (defaults to `tools/spotify-playlist/out/playlist.json`),
 `--csv`, `--music-dir`, `--pref-format`, `--name-format`, `--limit`,
 `--sockseek`, `--extra "…"` (passed straight through), `-q`.
 
+Any compatible JSON works, not just Spotify exports: `tools/reddit-songs`
+writes the same schema (artist/title/duration, `source: "reddit"`) from every
+song link ever posted to a subreddit:
+
+```bash
+python3 tools/reddit-songs/reddit_songs.py --sync --mp3-320
+python3 tools/soulseek-dl/sync.py --playlist tools/reddit-songs/out/playlist.json
+```
+
 Re-running is cheap: Sockseek keeps an `_index.csv` beside the output and skips
 tracks it already downloaded, on top of `--skip-music-dir` matching files you
 already own.
@@ -175,7 +184,7 @@ Diagnosing what's left:
   - both files `ffprobe` clean: mp3, correct durations (338 s / 151 s), VBR
     ~320–380 kbps, artist/title/album tags intact;
   - `output-dir = ~/Music/playlist-out` **is** tilde-expanded.
-- 19 unit tests: `python3 -m unittest discover -s tools/soulseek-dl -p 'test_*.py'`
+- 26 unit tests: `python3 -m unittest discover -s tools/soulseek-dl -p 'test_*.py'`
 
 ### Where files land
 
