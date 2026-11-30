@@ -170,6 +170,38 @@ Diagnosing what's left:
 - Hand-pick a stubborn track interactively with
   `~/bin/sockseek -i "Artist - Title" --song -t`.
 
+## songs.py — status, resume, rebuild
+
+`_index.csv` is **rewritten on every run** — only the rows from the run that
+just finished survive. A run killed mid-flight therefore leaves the file
+holding nothing but that run's in-flight rows, and the next run re-searches and
+re-downloads everything it already had. The audio files are the truth, so
+`songs.py` rebuilds the index from them and supervises the long runs
+(`--limit 500` chunks, one search at a time):
+
+```bash
+python3 tools/soulseek-dl/songs.py status   # files on disk vs the list
+python3 tools/soulseek-dl/songs.py go       # rebuild the index, then download
+python3 tools/soulseek-dl/songs.py go -b    # same, detached (log /tmp/songs.log)
+python3 tools/soulseek-dl/songs.py stop
+python3 tools/soulseek-dl/songs.py rebuild  # only rewrite _index.csv
+python3 tools/soulseek-dl/songs.py clean    # drop *.incomplete and ._* files
+```
+
+`status` counts **files**, never index rows, and identifies each one by ID3 tags
+(mutagen), then a unique title, then the filename, then a title that prefixes
+exactly one track by the same artist (`Blue Calx` -> `Blue Calx (#13)`). Files
+that match nothing are reported as `unmatched`: those are the wrong-file
+downloads, and Sockseek keeps trying for the real track.
+
+First real run against the 7,120-track r/RedScarePodMusic list: 3,856 files /
+38.1 GB on disk, 3,116 of them identified as list tracks (43.8%), 701
+unmatched, 4,004 still to get.
+
+`go` rebuilds the index **before** it starts (state `1` for every track already
+on disk, previous `state 2` failures carried over) and again after the last
+chunk, so `status` and Sockseek agree on reality no matter where a run died.
+
 ## What I verified locally
 
 - `sockseek --version` → **3.0.6** (osx-arm64 binary from the v3.0.6 release).
@@ -184,7 +216,7 @@ Diagnosing what's left:
   - both files `ffprobe` clean: mp3, correct durations (338 s / 151 s), VBR
     ~320–380 kbps, artist/title/album tags intact;
   - `output-dir = ~/Music/playlist-out` **is** tilde-expanded.
-- 26 unit tests: `python3 -m unittest discover -s tools/soulseek-dl -p 'test_*.py'`
+- 41 unit tests (25 `sync.py`, 16 `songs.py`): `python3 -m unittest discover -s tools/soulseek-dl -p 'test_*.py'`
 
 ### Where files land
 

@@ -3,6 +3,50 @@
 > Current work focus, recent changes, next steps. Update this file at the end of
 > every meaningful session.
 
+## Session snapshot — 2026-11-30 (q) — songs.py: the index is rewritten per run
+
+- **Ask:** keep downloading the 7,120-track r/RedScarePodMusic list into
+  `/Volumes/500GB_SSD/sockseek-tracks`, with resume and status that can be
+  trusted.
+- **Root cause of the "resume is broken" mystery:** Sockseek **rewrites
+  `_index.csv` on every run** — only the rows from the run that just finished
+  survive. A killed chunk left 723 bytes / 14 rows, all `state 0` with a blank
+  `filepath`, so the next run believed nothing existed and would have
+  re-searched and re-downloaded all 3,856 files (~40 GB) into 52.7 GB free.
+- **New tool `tools/soulseek-dl/songs.py`** (stdlib, mutagen optional, 16 tests):
+  `status`, `go`, `go -b`, `stop`, `rebuild`, `clean`. `go` rebuilds the index
+  from the audio files on disk (state 1), carries previous `state 2` failures
+  over, then walks `--limit 500` chunks and rebuilds again at the end. `status`
+  counts **files**, never index rows. `~/bin/songs` is a 3-line wrapper so the
+  `python3` prefix disappears.
+- **`--extra` is `nargs=argparse.REMAINDER`:** every sockseek flag (`--offset`,
+  `--concurrent-jobs`, `--concurrent-searches`) must follow it, which is why the
+  chunk recipe ends with `--extra`. Putting `--extra` last makes `sync.py`
+  reject the flags; a unit test now pins the order.
+- **Matching, in order:** mutagen ID3 exact artist+title → unique title →
+  `Artist - Title` from the filename → unique filename title → a file title that
+  prefixes exactly one track by the same artist (`Blue Calx` → `Blue Calx
+  (#13)`). `norm()` folds accents with NFKD (`Aguas De Marco` = `Águas De
+  Março`), and `clean_title()` strips the track number tags often keep
+  (`01 - Ska-P - Señor Matanza` → `Señor Matanza`).
+- **Measured:** 3,856 files / 38.1 GB; **3,116 identifiable list tracks
+  (43.8%)**; **701 files match nothing** — Sockseek pulled a different song by
+  the same artist (e.g. `Bubblegum Bitch` for a Marina track); 4,004 to get.
+  `rebuild` writes 3,156 rows = 3,155 matched files (39 are duplicate songs) +
+  1 carried-over failure.
+- **Skip verified live:** `--limit 2 --offset 0 --extra --concurrent-jobs 1
+  --concurrent-searches 1` printed `Downloading 1 tracks (1 already exist)`,
+  fetched `08-easter-psychobitch.mp3`, and shrank the index 3,156 → 3,119 rows —
+  the rewrite again.
+- **Terminal caveat (cost hours):** this harness mangles large heredocs — a
+  payload over ~800 chars is truncated and restarted mid-`cat >`, silently
+  corrupting the file. Keep every write under ~700 chars, or build
+  `/tmp/part*.py` pieces and `cat` them together, then compile and read back.
+- **Next:** `df -h /Volumes/500GB_SSD`, then `songs go -b` and watch
+  `/tmp/songs.log` between chunks. The ~700 unmatched files are wrong-file
+  downloads — keep or delete later. Spotify export + Plex tagging still open
+  (`out/retry.csv` holds ~318 refires).
+
 ## Session snapshot — 2026-11-28 (p) — tools/reddit-songs: a subreddit becomes a playlist
 
 - **Ask:** new tool `tools/reddit-songs/` that collects **every song link ever
