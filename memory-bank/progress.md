@@ -86,7 +86,12 @@ areas are automated deployment reliability and test coverage.
 - SloMo player (1225 lines) with speed/reverb and persisted prefs.
 - Resume export via jsPDF / react-to-print / Blob.
 - Claimjumpers landing page (`/claimjumpers`) is now just the masthead + links;
-  the player lives on `/claimjumpers-back`.
+  the player lives on `/claimjumpers-back`. The masthead is followed by two
+  glossy pills sharing `.claimjumpers-bandcamp` (Quicksand bold, cream on
+  `--art-red` with a sheen + halo ping gated on
+  `prefers-reduced-motion: no-preference`): **Bandcamp** out to
+  `https://theclaimjumpers.bandcamp.com` and **Play Album Here** into the
+  player — added 2026-12-17.
 - `components/ClaimjumpersTitle` is the single source of the band masthead
   (Underdove + red `::first-letter` versal, `--claimjumpers-title-size` /
   `--claimjumpers-title-leading` hooks) — used by `/claimjumpers`,

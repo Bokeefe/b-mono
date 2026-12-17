@@ -179,6 +179,33 @@ class CleanTest(TempOutMixin):
         self.assertEqual(sorted(os.listdir(self.out)), ["Alex G - Pretend.mp3"])
 
 
+class RunningPidTest(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.pid_file = os.path.join(self.dir, "songs.pid")
+        self.patcher = mock.patch.object(songs, "PID_FILE", self.pid_file)
+        self.patcher.start()
+
+    def tearDown(self):
+        self.patcher.stop()
+        shutil.rmtree(self.dir, ignore_errors=True)
+
+    def test_live_pid_is_reported(self):
+        with open(self.pid_file, "w", encoding="utf-8") as handle:
+            handle.write(str(os.getpid()))
+        self.assertEqual(songs.running_pid(), os.getpid())
+
+    def test_stale_pid_file_is_ignored(self):
+        with open(self.pid_file, "w", encoding="utf-8") as handle:
+            handle.write("999999")
+        self.assertIsNone(songs.running_pid())
+
+    def test_garbage_pid_file_is_ignored(self):
+        with open(self.pid_file, "w", encoding="utf-8") as handle:
+            handle.write("nope")
+        self.assertIsNone(songs.running_pid())
+
+
 class SyncCommandTest(unittest.TestCase):
     def test_sockseek_flags_follow_extra(self):
         cmd = songs.sync_command(1000)

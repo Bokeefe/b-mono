@@ -3,6 +3,59 @@
 > Current work focus, recent changes, next steps. Update this file at the end of
 > every meaningful session.
 
+## Session snapshot — 2026-12-17 — `/claimjumpers`: flashy Bandcamp CTA
+
+- **Ask:** add a flashy link/CTA to the band's Bandcamp
+  (`https://theclaimjumpers.bandcamp.com`) on the `/claimjumpers` landing page.
+- **Done:** `Pages/Claimjumpers/Claimjumpers.component.tsx` — the pill anchor
+  `.claimjumpers-bandcamp` between `<ClaimjumpersTitle />` and the credit lines:
+  `href={BANDCAMP_URL}` (a module constant), `target="_blank"
+  rel="noopener noreferrer"`, label + an `aria-hidden` `»` span. The stale
+  commented-out `Bandcamp`/`Spotify` placeholder block became a `Spotify`-only
+  comment. During the session the user retooled the component (09:58:57) into
+  **two** pills sharing the class: "Bandcamp" → `BANDCAMP_URL`, and
+  "Play Album Here" → `claimjumpers-back` (also `target="_blank"`); labels are
+  now the short words, not "Listen on Bandcamp" / "Play Demo >>".
+- **Styles** (`Claimjumpers.scss`, appended; class-scoped, prefixed keyframes):
+  a glossy pill painted from the artwork's inks — cream `#fff7d6` label on a
+  `--art-red` → `#b0431f` → `#8a3215` gradient, 2px cream ring, uppercase via
+  `text-transform`, sized per label (`width: fit-content`). Label font:
+  Quicksand (`1.05rem`, `0.05em` tracking) at its own 700 via
+  `font-variation-settings: "wght" 700` — the woff2 is a variable font
+  (300–700, default 300) whose shared `@font-face` declares only
+  `font-weight: normal`, so `font-weight: 700` would synthesize bold on the
+  light default; the variation setting stays scoped to the pill (cream on the
+  mid stop ≈ 6:1). (First cut used Caesar Dressing at 1.25rem / 258px pill; the
+  user asked for Quicksand, and because Quicksand runs ~2em wider for the label
+  the size/tracking went down to 1.05rem / 0.05em.) Hover lifts 2px + brightens
+  and nudges the arrow, `:focus-visible` gets a 3px `--dark-grey` ring,
+  `:active` presses. All motion lives in
+  `@media (prefers-reduced-motion: no-preference)`: `::before` sheen (animated
+  `background-position`, 250%-wide band, 4.2s cycle) and `::after` halo ping
+  (animated `box-shadow`, 4.2s cycle, 16px spread). The halo is a pseudo and
+  not the link's own shadow so `:hover` can still swap the link's `box-shadow`
+  — a running animation on the link would beat that rule.
+- **Gotcha found:** the first sheen used a 260%-wide band travelling 220% →
+  -120%. The highlight sits 1.25–1.3 container widths into the image, so it
+  crossed the pill in ~110ms (a blink, not a sweep). With `background-size:
+  250%` the visible crossing is `background-position` 83% → 17%, hence the
+  sweep is 115% → -15% over the first 40% of the cycle (~0.85s visible).
+- **Verified:** `npm run build` (tsc + vite + prerender) exit 0; prerendered
+  `dist/claimjumpers/index.html` carries the anchors; ESLint clean; headless
+  Firefox at 320/390/1100: pills pixel-centred (centre = viewport centre
+  ±0.5px), 390px measures 156px ("Bandcamp") and 220px ("Play Album Here"),
+  40–41px tall, 19px apart, both clear 320px comfortably; the label renders as
+  real Quicksand Bold (3× crop inspected — no faux-bold smear); a throwaway
+  harness inlining the built CSS with paused negative `animation-delay`
+  confirmed the sheen band and halo ring render as intended.
+- **Not mine:** `Claimjumpers.component.tsx` changed on disk twice mid session:
+  at 09:49:13 the "AKA Lunar Gardening" Instagram credit line became plain
+  `<p>Cover art by Gwendolyn Stanley</p>`; at 09:58:57 it became the two-pill
+  layout above (second link's relative `href="claimjumpers-back"` with
+  `target="_blank"` — flagged to the user: with a trailing-slash URL it would
+  resolve under `/claimjumpers/`, and an internal link in a new tab is unusual).
+  Left as found; the final build and screenshots reflect those edits.
+
 ## Session snapshot — 2026-11-30 (q) — songs.py: the index is rewritten per run
 
 - **Ask:** keep downloading the 7,120-track r/RedScarePodMusic list into

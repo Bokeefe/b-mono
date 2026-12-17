@@ -313,8 +313,8 @@ def go(background=False):
                 stderr=subprocess.STDOUT,
                 start_new_session=True,
             )
-        with open(PID_FILE, "w", encoding="utf-8") as fh:
-            fh.write(str(child.pid))
+        # the child writes PID_FILE itself; writing it here would make it
+        # think another run owns the download and exit immediately.
         print("started pid %d, log %s (songs status / songs stop)" % (child.pid, LOG_PATH))
         return 0
     pid = running_pid()

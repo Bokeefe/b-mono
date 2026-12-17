@@ -77,3 +77,198 @@ audio {
 .page-container {
   max-width: 480px;
 }
+
+// ---------------------------------------------------------------------------
+// Bandcamp call-to-action
+// ---------------------------------------------------------------------------
+//
+// The landing page's loud elements: the pill links under the masthead
+// ("Bandcamp" out to the band's page, "Play Album Here" into the player), both
+// sharing this one recipe. Painted from the cover art's own two inks — the
+// sampled border red (`--art-red`, style/variables.css) and the sleeve's cream
+// (`#fff7d6`, the same value the page background falls back to above) — so
+// they read as part of the collage rather than UI widgets dropped on top of it.
+//
+// Layout: `.copy-container` has no rules of its own and is centred as a flex
+// item of `.page-container`, so each pill is a block-level flex box that
+// centres itself with `margin-inline: auto` on its own line, stacked between
+// the masthead and the credit lines. Nothing here is a bare selector, so none
+// of it leaks into other pages' stylesheets.
+//
+// Markup: the label stays a real text node ("Bandcamp", "Play Album Here") and
+// the only decoration is an `aria-hidden` arrow; the uppercase is a paint-time
+// `text-transform` (same trick as the back cover's lowercase track list), so
+// the prerendered HTML and screen readers keep the words as written.
+// Type: Quicksand, the site's body face, at its own bold. The woff2 is a
+// variable font (wght 300–700, default instance 300) but App.scss's shared
+// @font-face declares only `font-weight: normal`, so `font-weight: 700` here
+// would stack *synthesized* bold on the light default. `font-variation-settings`
+// reaches the file's real 700 instead, scoped to these pills so the global
+// font-face — and every other Quicksand line on the site — stays untouched.
+// Quicksand is ~2em wider than Caesar for the same label, hence the 1.05rem /
+// 0.05em-tracked caps: the wider pill ("Play Album Here") measures 220px at
+// 390px, so both still clear the card at 320px.
+//
+// Motion: the sheen, the halo and the arrow nudge all live in the
+// `prefers-reduced-motion: no-preference` block below, so a visitor who asks
+// for less motion gets the finished, readable pill with no
+// `animation-play-state` hacks and nothing hidden behind an animation.
+.claimjumpers-bandcamp {
+  --claimjumpers-bandcamp-ink: #fff7d6; // the artwork's cream
+  --claimjumpers-bandcamp-deep: #8a3215; // the gradient's shaded end
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.1rem auto 0.85rem;
+  padding: 0.72em 1.15em 0.76em 1.25em;
+  border: 2px solid rgba(255, 247, 214, 0.92);
+  border-radius: 999px;
+  // Two layers: a soft top gloss over the painted red, shaded darker towards
+  // the bottom-right so the cream label always sits on the darker half (cream
+  // on `--art-red` alone is ~4.2:1; on the mid stop below it is ~6:1).
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.2) 0%,
+      rgba(255, 255, 255, 0.03) 42%,
+      rgba(0, 0, 0, 0.16) 100%
+    ),
+    linear-gradient(
+      135deg,
+      var(--art-red) 0%,
+      #b0431f 45%,
+      var(--claimjumpers-bandcamp-deep) 100%
+    );
+  color: var(--claimjumpers-bandcamp-ink);
+  font-family: "Quicksand", sans-serif;
+  font-size: 1.05rem;
+  font-variation-settings: "wght" 700;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-shadow: 0 1px 0 rgba(70, 18, 2, 0.55);
+  box-shadow:
+    0 1px 0 rgba(255, 247, 214, 0.35) inset,
+    0 5px 14px rgba(138, 50, 21, 0.38),
+    0 1px 2px rgba(60, 20, 8, 0.4);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 200ms ease;
+
+  &:hover {
+    transform: translateY(-2px) scale(1.02);
+    filter: brightness(1.08) saturate(1.08);
+    box-shadow:
+      0 1px 0 rgba(255, 247, 214, 0.45) inset,
+      0 10px 24px rgba(200, 80, 44, 0.5),
+      0 2px 4px rgba(60, 20, 8, 0.35);
+  }
+
+  // Dark ink ring on the light-beige card: the cream border would otherwise
+  // vanish against `.page-container`'s background when the pill lifts.
+  &:focus-visible {
+    outline: 3px solid var(--dark-grey);
+    outline-offset: 3px;
+  }
+
+  &:active {
+    transform: translateY(1px) scale(0.99);
+    filter: brightness(0.98);
+  }
+
+  &__arrow {
+    font-size: 1.05em;
+    line-height: 0.7;
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  &:hover &__arrow,
+  &:focus-visible &__arrow {
+    transform: translateX(0.18em);
+  }
+}
+
+// Keyframe names are prefixed because stylesheets bundle globally (see the
+// note above `body.claimjumpers-page::before`).
+
+// @keyframes claimjumpers-bandcamp-sheen {
+//   0% {
+//     background-position: 115% 0;
+//   }
+//   // The sweep takes the first 40% of the cycle (~1.7s, of which the highlight
+//   // actually crosses the pill for ~0.85s); both endpoints are off the pill, so
+//   // the loop wrap is invisible. `background-size: 250%` puts the highlight at
+//   // 125% of the pill's width, so the visible crossing happens between roughly
+//   // `background-position: 83%` and `17%` — hence the small 115% → -15% range
+//   // instead of a full 220% → -120% one, which would blink past in ~100ms.
+//   40%,
+//   100% {
+//     background-position: -15% 0;
+//   }
+// }
+
+// @keyframes claimjumpers-bandcamp-halo {
+//   0% {
+//     box-shadow: 0 0 0 0 rgba(216, 88, 48, 0.55);
+//   }
+//   45%,
+//   100% {
+//     box-shadow: 0 0 0 16px rgba(216, 88, 48, 0);
+//   }
+// }
+
+// Motion opt-in, the same shape as `ClaimjumpersTitle.scss` and `Back.scss`:
+// without `prefers-reduced-motion: no-preference` the pill is static, complete
+// and readable, with no pseudo-elements at all.
+@media (prefers-reduced-motion: no-preference) {
+  .claimjumpers-bandcamp {
+    // Sheen: a transparent → cream → transparent band, 250% wide, drifting
+    // across the pill's glass (geometry explained on the keyframes above).
+    // `inset: 0` + `border-radius: inherit` makes the pseudo's box exactly the
+    // pill, so nothing paints outside it and the link needs no
+    // `overflow: hidden` (which would clip the halo below).
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-image: linear-gradient(
+        105deg,
+        transparent 40%,
+        rgba(255, 247, 214, 0.5) 48%,
+        rgba(255, 255, 255, 0.9) 50%,
+        rgba(255, 247, 214, 0.5) 52%,
+        transparent 60%
+      );
+      background-repeat: no-repeat;
+      background-position: 115% 0;
+      background-size: 250% 100%;
+      pointer-events: none;
+      animation: claimjumpers-bandcamp-sheen 4.2s
+        cubic-bezier(0.45, 0.05, 0.55, 0.95) 600ms infinite;
+    }
+
+    // Halo: an invisible copy of the pill whose own box-shadow pings outward.
+    // A pseudo-element rather than the link's own shadow so `:hover` can still
+    // swap the resting shadow — a running animation on the link would win over
+    // any normal `box-shadow` declaration there.
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: 0 0 0 0 rgba(216, 88, 48, 0);
+      pointer-events: none;
+      animation: claimjumpers-bandcamp-halo 4.2s cubic-bezier(0.16, 1, 0.3, 1)
+        600ms infinite;
+    }
+  }
+}
